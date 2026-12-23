@@ -13,7 +13,8 @@ App de escritorio para Windows 10/11 (C# + Avalonia) que muestra cuánto uso que
 - `src/Udyat.Core/` — modelos, interfaces y lógica pura (`net11.0`). No lanza procesos, no lee el disco y no referencia a otros proyectos.
 - `src/Udyat.Providers/` — un adaptador por IA: ejecuta sus comandos oficiales o lee sus registros y lo traduce a los modelos de Core (`net11.0`). Solo referencia a Core.
 - `src/Udyat.App/` — interfaz Avalonia: vistas (`.axaml`) y ViewModels. La lógica no va aquí: va en Core.
-- `tests/Udyat.Core.Tests/` — tests de Core con datos inventados.
+- `tests/Udyat.Core.Tests/` — tests de Core con datos inventados y un `ICommandRunner` falso.
+- `tests/Udyat.Providers.Tests/` — tests de los adaptadores y de lanzar procesos.
 - Las dependencias apuntan siempre hacia Core. Nadie referencia a `Udyat.App`.
 - Los demás proyectos (`Udyat.Data`, `android/`…) se crean en la fase que los necesite, no antes.
 

@@ -39,7 +39,7 @@ F1-02 y F1-03 no dependen de la sonda y se hacen antes. Los adaptadores (F1-04 a
 |------|--------|----------|--------|------------------------|
 | F1-01 | Ejecutar la sonda en el PC y decidir qué se puede prometer de cada IA | Angel y Claude | pendiente | Tabla de datos reales por IA en este plan |
 | F1-02 | Modelos de Core: IA, bolsa de límite (varias IAs pueden compartirla), ventana y calidad del dato | Claude | hecho | Tests pasan |
-| F1-03 | Lanzar comandos con tiempo máximo y detectar qué está instalado de verdad (una carpeta sola no cuenta) | Claude | pendiente | Tests con un lanzador falso pasan |
+| F1-03 | Lanzar comandos con tiempo máximo y detectar qué está instalado de verdad (una carpeta sola no cuenta) | Claude | hecho | Tests con un lanzador falso pasan |
 | F1-04 | Adaptador de Antigravity | Claude | pendiente | Tests con respuestas inventadas; coincide con `agy usage` |
 | F1-05 | Adaptador de Claude. Usa su barra de estado: hay que decidir cómo convivir con una que ya exista | Claude | pendiente | Coincide con `/usage` |
 | F1-06 | Adaptador de OpenCode | Claude | pendiente | Tokens y sesiones; límite «desconocido» si no lo da |
