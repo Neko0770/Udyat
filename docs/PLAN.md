@@ -27,7 +27,7 @@ App de escritorio para Windows 10/11 que detecta sola las IAs instaladas y muest
 |------|--------|----------|--------|------------------------|
 | F0-01 | Repo público con GPL-3.0 y `.gitignore` | Angel | hecho | Repo en GitHub y clonado |
 | F0-02 | Solución `Udyat.slnx` con Core, Providers, App y Core.Tests, y sus referencias | Claude | hecho (sin compilar entero) | Las dependencias apuntan hacia Core |
-| F0-03 | Ajustes comunes y `.validar` (Claude), CI y Dependabot (los pega Angel) | Claude y Angel | en curso | Archivos en el repo |
+| F0-03 | Ajustes comunes y `.validar` (Claude), CI y Dependabot (los pega Angel) | Claude y Angel | hecho | Archivos en el repo |
 | F0-04 | README, `AGENTS.md`, `CLAUDE.md` y este plan | Claude | hecho | Archivos en el repo |
 | F0-99 | Prueba manual en Rider: compila, pasan los tests y se abre la ventana; push y CI en verde | Angel | pendiente | CI en verde en GitHub |
 | F0-EX | Examen de la fase 0 | Angel | pendiente | Resultado en el baúl |
