@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Reading" xml:space="preserve">
+    <value>Asking your AI tools…</value>
+  </data>
+  <data name="NoTools" xml:space="preserve">
+    <value>No supported AI tool was found on this PC.</value>
+  </data>
+  <data name="NotRespondingFormat" xml:space="preserve">
+    <value>{0} is installed but does not respond.</value>
+  </data>
+  <data name="WindowFiveHours" xml:space="preserve">
+    <value>5 hours</value>
+  </data>
+  <data name="WindowWeek" xml:space="preserve">
+    <value>Week</value>
+  </data>
+  <data name="RemainingFormat" xml:space="preserve">
+    <value>{0:0.#} % left</value>
+  </data>
+  <data name="ResetsFormat" xml:space="preserve">
+    <value>Resets {0:ddd d}, {0:t}</value>
+  </data>
+  <data name="ResetUnknown" xml:space="preserve">
+    <value>No reset time yet</value>
+  </data>
+  <data name="LimitUnknown" xml:space="preserve">
+    <value>It does not say how much is left.</value>
+  </data>
+  <data name="SpentFormat" xml:space="preserve">
+    <value>Spent in {2} days: {0:N0} tokens in {1} sessions</value>
+  </data>
+  <data name="QualityOfficial" xml:space="preserve">
+    <value>Official</value>
+  </data>
+  <data name="QualityEstimated" xml:space="preserve">
+    <value>Estimated</value>
+  </data>
+  <data name="QualityOld" xml:space="preserve">
+    <value>Old</value>
+  </data>
+  <data name="QualityUnknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+</root>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Refresh" xml:space="preserve">
+    <value>Actualitza</value>
+  </data>
+  <data name="Reading" xml:space="preserve">
+    <value>Preguntant a les teves IA…</value>
+  </data>
+  <data name="NoTools" xml:space="preserve">
+    <value>No s'ha trobat cap IA compatible en aquest PC.</value>
+  </data>
+  <data name="NotRespondingFormat" xml:space="preserve">
+    <value>{0} està instal·lada, però no respon.</value>
+  </data>
+  <data name="WindowFiveHours" xml:space="preserve">
+    <value>5 hores</value>
+  </data>
+  <data name="WindowWeek" xml:space="preserve">
+    <value>Setmana</value>
+  </data>
+  <data name="RemainingFormat" xml:space="preserve">
+    <value>Queda el {0:0.#} %</value>
+  </data>
+  <data name="ResetsFormat" xml:space="preserve">
+    <value>Es reinicia el {0:ddd d}, {0:t}</value>
+  </data>
+  <data name="ResetUnknown" xml:space="preserve">
+    <value>Encara sense hora de reinici</value>
+  </data>
+  <data name="LimitUnknown" xml:space="preserve">
+    <value>No diu quant en queda.</value>
+  </data>
+  <data name="SpentFormat" xml:space="preserve">
+    <value>Gastat en {2} dies: {0:N0} tokens en {1} sessions</value>
+  </data>
+  <data name="QualityOfficial" xml:space="preserve">
+    <value>Oficial</value>
+  </data>
+  <data name="QualityEstimated" xml:space="preserve">
+    <value>Estimat</value>
+  </data>
+  <data name="QualityOld" xml:space="preserve">
+    <value>Antic</value>
+  </data>
+  <data name="QualityUnknown" xml:space="preserve">
+    <value>Desconegut</value>
+  </data>
+</root>

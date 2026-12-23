@@ -3,12 +3,63 @@
         xmlns:vm="using:Udyat.App.ViewModels"
         x:Class="Udyat.App.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Width="900" Height="600" MinWidth="480" MinHeight="360"
+        Width="560" Height="720" MinWidth="400" MinHeight="360"
         Title="Udyat">
 
-    <!-- Ventana provisional de la F0: el diseño es de Angel (F4) -->
-    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="4">
-        <TextBlock Text="Udyat" FontSize="40" FontWeight="SemiBold" HorizontalAlignment="Center" />
-        <TextBlock Text="{Binding Version}" Opacity="0.6" HorizontalAlignment="Center" />
-    </StackPanel>
+    <!-- Ventana provisional de la F1: el diseño es de Angel (F4) -->
+    <DockPanel Margin="20">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+            <Button DockPanel.Dock="Right" Content="{Binding Loc.Refresh}" Command="{Binding RefreshCommand}" />
+            <TextBlock Text="{Binding Loc.Reading}" IsVisible="{Binding RefreshCommand.IsRunning}"
+                       Opacity="0.7" VerticalAlignment="Center" />
+        </DockPanel>
+
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="12">
+                <ItemsControl ItemsSource="{Binding Notices}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <ItemsControl ItemsSource="{Binding Pools}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:PoolCardViewModel">
+                            <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+                                <StackPanel Spacing="12">
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Quality}" Opacity="0.7" />
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding Subtitle}" IsVisible="{Binding HasSubtitle}" Opacity="0.7" />
+                                        </StackPanel>
+                                    </DockPanel>
+
+                                    <ItemsControl ItemsSource="{Binding Windows}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:WindowRowViewModel">
+                                                <StackPanel Spacing="4" Margin="0,0,0,8">
+                                                    <DockPanel>
+                                                        <TextBlock DockPanel.Dock="Right" Text="{Binding RemainingText}" />
+                                                        <TextBlock Text="{Binding Label}" />
+                                                    </DockPanel>
+                                                    <ProgressBar Minimum="0" Maximum="100" Value="{Binding RemainingPercent}" />
+                                                    <TextBlock Text="{Binding ResetText}" FontSize="12" Opacity="0.7" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <TextBlock Text="{Binding LimitUnknownText}" IsVisible="{Binding IsLimitUnknown}" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding SpentText}" IsVisible="{Binding HasSpent}" TextWrapping="Wrap" Opacity="0.7" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
 </Window>
