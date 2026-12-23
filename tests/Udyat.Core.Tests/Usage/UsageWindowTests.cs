@@ -13,7 +13,7 @@ public class UsageWindowTests
     [InlineData(120, 0)] // Pasarse del límite no deja un porcentaje negativo
     public void RemainingPercent_stays_between_0_and_100(double used, double expected)
     {
-        var window = new UsageWindow(used, Reset);
+        var window = new UsageWindow(TimeSpan.FromHours(5), used, Reset);
 
         Assert.Equal(expected, window.RemainingPercent);
     }
@@ -24,7 +24,7 @@ public class UsageWindowTests
     [InlineData(1, true)]
     public void HasReset_compares_with_the_given_time(int minutesAfterReset, bool expected)
     {
-        var window = new UsageWindow(50, Reset);
+        var window = new UsageWindow(TimeSpan.FromHours(5), 50, Reset);
 
         Assert.Equal(expected, window.HasReset(Reset.AddMinutes(minutesAfterReset)));
     }

@@ -1,0 +1,45 @@
+namespace Udyat.Core.Usage;
+
+/// <summary>
+/// Una bolsa: un límite real y todas las IAs que gastan de él.
+/// ChatGPT y Codex comparten límite, así que son una sola bolsa con dos IAs.
+/// </summary>
+/// <param name="Id">Identificador fijo de la bolsa.</param>
+/// <param name="Name">Nombre que se enseña.</param>
+/// <param name="Tools">IAs que gastan de esta bolsa.</param>
+/// <param name="Windows">Ventanas del límite. Vacío si la IA no dice cuánto queda.</param>
+/// <param name="ReadAt">Cuándo se leyó el dato.</param>
+/// <param name="IsEstimated">Verdadero si lo ha calculado Udyat y no lo da la IA.</param>
+public sealed record LimitPool(
+    string Id,
+    string Name,
+    IReadOnlyList<AiTool> Tools,
+    IReadOnlyList<UsageWindow> Windows,
+    DateTimeOffset ReadAt,
+    bool IsEstimated = false)
+{
+    /// <summary>
+    /// La ventana que antes te va a parar: de las que siguen en marcha, la que menos tiene.
+    /// Nulo si no hay ninguna.
+    /// </summary>
+    public UsageWindow? TightestAt(DateTimeOffset now) =>
+        Windows.Where(window => !window.HasReset(now)).MinBy(window => window.RemainingPercent);
+
+    /// <summary>Cuánto se puede fiar el usuario de esta bolsa en este momento.</summary>
+    /// <param name="now">Hora actual.</param>
+    /// <param name="maxAge">A partir de cuánto tiempo un dato se considera antiguo.</param>
+    public DataQuality QualityAt(DateTimeOffset now, TimeSpan maxAge)
+    {
+        if (Windows.Count == 0)
+        {
+            return DataQuality.Unknown;
+        }
+
+        if (now - ReadAt > maxAge || Windows.Any(window => window.HasReset(now)))
+        {
+            return DataQuality.Old;
+        }
+
+        return IsEstimated ? DataQuality.Estimated : DataQuality.Official;
+    }
+}
