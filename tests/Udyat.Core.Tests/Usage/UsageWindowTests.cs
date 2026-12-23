@@ -11,6 +11,7 @@ public class UsageWindowTests
     [InlineData(23.5, 76.5)]
     [InlineData(100, 0)]
     [InlineData(120, 0)] // Pasarse del límite no deja un porcentaje negativo
+    [InlineData(-30, 100)]
     public void RemainingPercent_stays_between_0_and_100(double used, double expected)
     {
         var window = new UsageWindow(TimeSpan.FromHours(5), used, Reset);
