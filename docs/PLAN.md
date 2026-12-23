@@ -53,10 +53,27 @@ También están instalados Copilot CLI y Ollama; quedan para más adelante. WSL:
 | F1-06 | Adaptador de OpenCode 2 | Claude | hecho | Tokens y número de sesiones de 7 días; límite «desconocido» |
 | F1-07 | Idiomas (es, en, ca, según el de Windows) y ventana provisional con una tarjeta por bolsa | Claude | hecho | Se ven las tres IAs |
 | F1-99 | Prueba manual | Angel | hecho | Las cifras coinciden con las de cada IA |
-| F1-EX | Examen de la fase 1 | Angel | hecho | Resultado en el baúl; antes de la F2, repaso práctico en Rider |
+| F1-EX | Examen de la fase 1 | Angel | hecho | Resultado en el baúl; repaso práctico en Rider hecho antes de la F2 |
+
+### F2 — En vivo y sesiones (estado: en curso)
+Se hace paso a paso: Claude explica la idea, programa el paso y espera a que Angel lo vea claro antes de seguir.
+
+| Paso | Título | Ejecutor | Estado | Criterio de aceptación |
+|------|--------|----------|--------|------------------------|
+| F2-01 | Refresco automático cada 5 minutos. Si una consulta falla, se queda la última lectura buena con su hora | Claude | hecho | Tests pasan; la hora de las tarjetas avanza sola |
+| F2-02 | Modelo de sesión en Core: IA, estado (trabajando, esperando, inactiva, fallida, terminada), modelo, proyecto y desde cuándo | Claude | pendiente | Tests pasan |
+| F2-03 | Sesiones de Claude Code (`claude agents --json`). No da el modelo: hay que ver de dónde sacarlo | Claude | pendiente | Coincide con las sesiones abiertas |
+| F2-04 | Sesiones de OpenCode (`opencode api session.list`, que las da de todos los proyectos) | Claude | pendiente | Coincide con las sesiones guardadas |
+| F2-05 | Sesiones de Antigravity (`agy conversations list`). Primero, ver qué da | Claude | pendiente | Lo que dé, o «no disponible» |
+| F2-06 | Lista de sesiones en la ventana, con las que te necesitan arriba | Claude | pendiente | Se ven las sesiones de prueba |
+| F2-EXa | Examen a mitad de fase | Angel | pendiente | Resultado en el baúl |
+| F2-07 | Actualizaciones pendientes de cada IA | Claude | pendiente | Avisa si hay una versión nueva |
+| F2-08 | IAs instaladas dentro de WSL, distribución a distribución y sin contar la de Docker | Claude | pendiente | Aparecen las de Ubuntu |
+| F2-09 | Agentes locales añadidos a mano: nombre y comando o proceso | Claude | pendiente | Se guardan y se ve si están en marcha |
+| F2-99 | Prueba manual | Angel | pendiente | Todo lo anterior funciona en el PC |
+| F2-EX | Examen de la fase 2 | Angel | pendiente | Resultado en el baúl |
 
 ### Fases siguientes (los pasos se detallan al empezarlas)
-- **F2 — En vivo y sesiones:** refresco automático, sesiones con su estado y modelo, actualizaciones pendientes, WSL y agentes locales añadidos a mano. Examen a mitad y final.
 - **F3 — Ritmo y estadísticas:** historial, predicción de cuándo se acaba, «¿Con cuál sigo?» y avisos.
 - **F4 — Interfaz:** diseño de Angel, widget de la barra de tareas, panel rápido, elegir idioma y elegir entre ver lo gastado o lo que queda.
 - **F5 — Móvil:** app en Kotlin, emparejado por QR y widget en la red de casa. Examen a mitad y final.
@@ -65,6 +82,7 @@ También están instalados Copilot CLI y Ollama; quedan para más adelante. WSL:
 Con la F2 terminada, la app ya se puede usar a diario.
 
 ## Registro
+- 2026-12-23: repaso práctico hecho. Empieza la F2. F2-01: cinco minutos entre consultas, porque las IAs también limitan cuántas veces se les pregunta por el uso.
 - 2026-12-23: F1-99 superada. La prueba enseñó que el reinicio de Antigravity con el límite entero no es real: se deja vacío.
 - 2026-12-23: F1-05: `/usage` funciona sin abrir Claude Code y no gasta, así que no hace falta la barra de estado. Se llama con `--safe-mode` (sin hooks ni conectores) y `--no-session-persistence` (sin dejar sesiones en el historial). F1-07: ventana provisional; se actualiza al abrir y con el botón.
 - 2026-12-23: sonda ejecutada. F1-04: el reinicio de una ventana puede faltar. F1-06: OpenCode no da límite, así que la bolsa lleva lo gastado; la lista de sesiones pasa a la F2, porque OpenCode solo la da por proyecto.

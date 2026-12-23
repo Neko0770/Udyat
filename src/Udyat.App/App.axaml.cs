@@ -25,7 +25,9 @@ public partial class App : Application
         {
             var viewModel = CreateMainViewModel();
             var window = new MainWindow { DataContext = viewModel };
-            window.Opened += (_, _) => viewModel.RefreshCommand.Execute(null);
+            var closing = new CancellationTokenSource();
+            window.Opened += (_, _) => _ = viewModel.KeepRefreshingAsync(closing.Token);
+            desktop.Exit += (_, _) => closing.Cancel();
             desktop.MainWindow = window;
         }
 

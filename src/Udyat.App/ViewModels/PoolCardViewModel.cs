@@ -14,6 +14,9 @@ public sealed class PoolCardViewModel(LimitPool pool, DateTimeOffset now, TimeSp
 
     public bool HasSubtitle => Subtitle is not null;
 
+    /// <summary>Hora a la que se leyó el dato, que puede no ser la última consulta.</summary>
+    public string ReadAtText { get; } = loc.Format("{0:t}", pool.ReadAt.LocalDateTime);
+
     public string Quality { get; } = pool.QualityAt(now, maxAge) switch
     {
         DataQuality.Official => loc.QualityOfficial,

@@ -30,7 +30,10 @@
                             <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,12">
                                 <StackPanel Spacing="12">
                                     <DockPanel>
-                                        <TextBlock DockPanel.Dock="Right" Text="{Binding Quality}" Opacity="0.7" />
+                                        <StackPanel DockPanel.Dock="Right" Opacity="0.7">
+                                            <TextBlock Text="{Binding Quality}" HorizontalAlignment="Right" />
+                                            <TextBlock Text="{Binding ReadAtText}" FontSize="12" HorizontalAlignment="Right" />
+                                        </StackPanel>
                                         <StackPanel>
                                             <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="SemiBold" />
                                             <TextBlock Text="{Binding Subtitle}" IsVisible="{Binding HasSubtitle}" Opacity="0.7" />
