@@ -13,7 +13,8 @@ public class AntigravityUsageSourceTests
             {"id":"gemini-weekly","window":"weekly","remaining_fraction":0.9922,"reset_time":"2026-01-06T09:00:00Z"},
             {"id":"gemini-5h","window":"5h","remaining_fraction":0.25,"reset_time":"2026-01-01T14:30:00Z"}]},
           {"name":"Claude and GPT models","buckets":[
-            {"id":"3p-weekly","window":"weekly","remaining_fraction":1}]}]}}}
+            {"id":"3p-weekly","window":"weekly","remaining_fraction":1},
+            {"id":"3p-5h","window":"5h","remaining_fraction":1,"reset_time":"2026-01-01T17:00:00Z"}]}]}}}
         """;
 
     [Fact]
@@ -39,7 +40,9 @@ public class AntigravityUsageSourceTests
     {
         var others = (await ReadAsync(FakeRunner.Printing(Answer)))[1];
 
-        Assert.Null(Assert.Single(others.Windows).ResetsAt);
+        // Ni aunque venga una: es «ahora + 5 horas» y cambia en cada consulta
+        Assert.Equal(2, others.Windows.Count);
+        Assert.All(others.Windows, window => Assert.Null(window.ResetsAt));
     }
 
     [Fact]

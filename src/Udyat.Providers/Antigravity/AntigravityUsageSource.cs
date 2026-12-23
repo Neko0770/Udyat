@@ -57,10 +57,17 @@ public sealed class AntigravityUsageSource(ICommandRunner runner, TimeProvider t
             _ => null,
         };
 
+        if (length is not { } known || bucket.RemainingFraction is not { } remaining)
+        {
+            return null;
+        }
+
+        // Con el límite entero, la ventana aún no ha empezado: Antigravity no da hora o da «ahora + 5 horas»,
+        // que cambia en cada consulta. Ninguna de las dos es un reinicio de verdad
+        var resetsAt = remaining < 1 ? bucket.ResetTime : null;
+
         // Antigravity dice lo que queda, de 0 a 1; Udyat guarda lo gastado, de 0 a 100
-        return length is { } known && bucket.RemainingFraction is { } remaining
-            ? new UsageWindow(known, Math.Round((1 - remaining) * 100, 2), bucket.ResetTime)
-            : null;
+        return new UsageWindow(known, Math.Round((1 - remaining) * 100, 2), resetsAt);
     }
 
     // Solo la parte de la respuesta que se usa. Todo puede faltar: el formato no está documentado
