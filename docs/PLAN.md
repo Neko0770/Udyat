@@ -32,7 +32,7 @@ App de escritorio para Windows 10/11 que detecta sola las IAs instaladas y muest
 | F0-99 | Prueba manual en Rider: compila, pasan los tests y se abre la ventana; push y CI en verde | Angel | hecho | CI en verde en GitHub |
 | F0-EX | Examen de la fase 0 | Angel | hecho | Resultado en el baúl; lo fallado vuelve a salir en F1-EX |
 
-### F1 — Detección y uso (estado: en curso)
+### F1 — Detección y uso (estado: hecha)
 Datos reales de cada IA (sonda del 2026-12-23):
 
 | IA | Límite | Reinicio | De dónde sale | Avisos |
@@ -53,7 +53,7 @@ También están instalados Copilot CLI y Ollama; quedan para más adelante. WSL:
 | F1-06 | Adaptador de OpenCode 2 | Claude | hecho | Tokens y número de sesiones de 7 días; límite «desconocido» |
 | F1-07 | Idiomas (es, en, ca, según el de Windows) y ventana provisional con una tarjeta por bolsa | Claude | hecho | Se ven las tres IAs |
 | F1-99 | Prueba manual | Angel | hecho | Las cifras coinciden con las de cada IA |
-| F1-EX | Examen de la fase 1 | Angel | pendiente | Resultado en el baúl |
+| F1-EX | Examen de la fase 1 | Angel | hecho | Resultado en el baúl; antes de la F2, repaso práctico en Rider |
 
 ### Fases siguientes (los pasos se detallan al empezarlas)
 - **F2 — En vivo y sesiones:** refresco automático, sesiones con su estado y modelo, actualizaciones pendientes, WSL y agentes locales añadidos a mano. Examen a mitad y final.
