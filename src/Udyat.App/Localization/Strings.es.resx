@@ -57,4 +57,70 @@
   <data name="QualityUnknown" xml:space="preserve">
     <value>Desconocido</value>
   </data>
+  <data name="TabLimits" xml:space="preserve">
+    <value>Límites</value>
+  </data>
+  <data name="TabSessions" xml:space="preserve">
+    <value>Sesiones</value>
+  </data>
+  <data name="TabLocalAgents" xml:space="preserve">
+    <value>Agentes locales</value>
+  </data>
+  <data name="UpdateFormat" xml:space="preserve">
+    <value>{0}: ha salido la versión {1} (tienes la {2}).</value>
+  </data>
+  <data name="NoSessions" xml:space="preserve">
+    <value>No hay sesiones abiertas ni cerradas en las últimas 24 horas.</value>
+  </data>
+  <data name="SessionsFailedFormat" xml:space="preserve">
+    <value>No se han podido leer las sesiones de {0}.</value>
+  </data>
+  <data name="SessionUntitled" xml:space="preserve">
+    <value>Sin título</value>
+  </data>
+  <data name="SessionActiveFormat" xml:space="preserve">
+    <value>última actividad: {0:ddd d}, {0:t}</value>
+  </data>
+  <data name="SessionNeedsYou" xml:space="preserve">
+    <value>Te necesita</value>
+  </data>
+  <data name="SessionWorking" xml:space="preserve">
+    <value>Trabajando</value>
+  </data>
+  <data name="SessionFailed" xml:space="preserve">
+    <value>Con error</value>
+  </data>
+  <data name="SessionOpen" xml:space="preserve">
+    <value>Abierta</value>
+  </data>
+  <data name="SessionIdle" xml:space="preserve">
+    <value>Inactiva</value>
+  </data>
+  <data name="SessionFinished" xml:space="preserve">
+    <value>Terminada</value>
+  </data>
+  <data name="SessionStopped" xml:space="preserve">
+    <value>Parada</value>
+  </data>
+  <data name="LocalHelp" xml:space="preserve">
+    <value>Añade un agente que funcione en este PC. Udyat solo mira si su proceso o su puerto están activos.</value>
+  </data>
+  <data name="LocalName" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="LocalTarget" xml:space="preserve">
+    <value>Proceso o puerto</value>
+  </data>
+  <data name="LocalAdd" xml:space="preserve">
+    <value>Añadir</value>
+  </data>
+  <data name="LocalRemove" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="LocalRunning" xml:space="preserve">
+    <value>En marcha</value>
+  </data>
+  <data name="LocalStopped" xml:space="preserve">
+    <value>Parado</value>
+  </data>
 </root>

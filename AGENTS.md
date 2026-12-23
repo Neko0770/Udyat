@@ -12,6 +12,7 @@ App de escritorio para Windows 10/11 (C# + Avalonia) que muestra cuánto uso que
 ## Estructura
 - `src/Udyat.Core/` — modelos, interfaces y lógica pura (`net11.0`). No lanza procesos, no lee el disco y no referencia a otros proyectos.
 - `src/Udyat.Providers/` — un adaptador por IA: ejecuta sus comandos oficiales o lee sus registros y lo traduce a los modelos de Core (`net11.0`). Solo referencia a Core.
+- Los adaptadores reciben con qué preguntar (`ICommandRunner` o `CommandHost`): el mismo código sirve para Windows y para WSL.
 - `src/Udyat.App/` — interfaz Avalonia: vistas (`.axaml`) y ViewModels. La lógica no va aquí: va en Core.
 - `tests/Udyat.Core.Tests/` — tests de Core con datos inventados y un `ICommandRunner` falso.
 - `tests/Udyat.Providers.Tests/` — tests de los adaptadores y de lanzar procesos.
@@ -29,7 +30,7 @@ App de escritorio para Windows 10/11 (C# + Avalonia) que muestra cuánto uso que
 4. Los avisos son errores: arréglalos, no los ocultes. Nada de `#pragma warning disable`, `!` para callar un nulo sin motivo, tests desactivados (`Skip`) ni código muerto.
 5. **Nunca abras archivos de credenciales** de las IAs (`auth.json`, `.credentials.json`, `oauth_creds.json`…), ni uses sus tokens o cookies, ni pidas iniciar sesión en ellas.
 6. **Nunca inventes un dato.** Cada cifra lleva su origen (oficial, estimada o antigua). Si un límite no se conoce, se dice.
-7. Los títulos y el contenido de las conversaciones no se guardan ni se escriben en logs.
+7. Los títulos y el contenido de las conversaciones no se guardan ni se escriben en logs. El título de una sesión solo se enseña, y de los registros de Claude solo se saca el nombre del modelo.
 8. Las respuestas de los comandos pueden cambiar de formato: si falta un campo, el adaptador lo trata como desconocido y la app sigue funcionando.
 9. Antes de terminar, ejecuta `dotnet build` y `dotnet test` una sola vez; si fallan, corrige y repite.
 10. No hagas commits ni peticiones a internet.

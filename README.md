@@ -12,11 +12,13 @@ Udyat is a free desktop app for Windows 10/11 that shows how much usage you have
 - **One card per real limit**, not per brand: if two tools share an allowance, they share a card.
 - **Pace:** compares what you have used with the time that has passed and tells you when you would run out.
 - **"Which one next?":** suggests the tool that suits you best right now.
-- **Sessions:** working, waiting, idle or failed, with the model each one uses.
+- **Sessions:** working, waiting for you, idle or failed, with the project and model when the tool says so.
+- **Local agents:** add your own by process or port and see if they are running.
+- **Updates:** tells you when one of your tools has a new version.
 - **Honest data:** every number says if it is official, estimated or old. If a limit is unknown, Udyat says so.
 - **Phone widget** (Android), paired with a QR code.
 
-Udyat only reads: it uses the tools' own commands and local records, and never opens their credential files.
+Udyat only reads: it uses the tools' own commands and local records, and never opens their credential files. It goes online only to look up the latest version of each tool, and sends nothing about you.
 
 ## Build
 

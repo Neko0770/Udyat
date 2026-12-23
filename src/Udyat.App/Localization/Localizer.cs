@@ -49,6 +49,50 @@ public sealed class Localizer
 
     public string QualityUnknown => Get();
 
+    public string TabLimits => Get();
+
+    public string TabSessions => Get();
+
+    public string TabLocalAgents => Get();
+
+    public string UpdateFormat => Get();
+
+    public string NoSessions => Get();
+
+    public string SessionsFailedFormat => Get();
+
+    public string SessionUntitled => Get();
+
+    public string SessionActiveFormat => Get();
+
+    public string SessionNeedsYou => Get();
+
+    public string SessionWorking => Get();
+
+    public string SessionFailed => Get();
+
+    public string SessionOpen => Get();
+
+    public string SessionIdle => Get();
+
+    public string SessionFinished => Get();
+
+    public string SessionStopped => Get();
+
+    public string LocalHelp => Get();
+
+    public string LocalName => Get();
+
+    public string LocalTarget => Get();
+
+    public string LocalAdd => Get();
+
+    public string LocalRemove => Get();
+
+    public string LocalRunning => Get();
+
+    public string LocalStopped => Get();
+
     /// <summary>Rellena un texto con huecos usando el formato de fechas y números del idioma.</summary>
     public string Format(string text, params object[] values) => string.Format(_culture, text, values);
 

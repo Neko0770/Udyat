@@ -57,4 +57,70 @@
   <data name="QualityUnknown" xml:space="preserve">
     <value>Desconegut</value>
   </data>
+  <data name="TabLimits" xml:space="preserve">
+    <value>Límits</value>
+  </data>
+  <data name="TabSessions" xml:space="preserve">
+    <value>Sessions</value>
+  </data>
+  <data name="TabLocalAgents" xml:space="preserve">
+    <value>Agents locals</value>
+  </data>
+  <data name="UpdateFormat" xml:space="preserve">
+    <value>{0}: ha sortit la versió {1} (tens la {2}).</value>
+  </data>
+  <data name="NoSessions" xml:space="preserve">
+    <value>No hi ha sessions obertes ni tancades en les últimes 24 hores.</value>
+  </data>
+  <data name="SessionsFailedFormat" xml:space="preserve">
+    <value>No s'han pogut llegir les sessions de {0}.</value>
+  </data>
+  <data name="SessionUntitled" xml:space="preserve">
+    <value>Sense títol</value>
+  </data>
+  <data name="SessionActiveFormat" xml:space="preserve">
+    <value>última activitat: {0:ddd d}, {0:t}</value>
+  </data>
+  <data name="SessionNeedsYou" xml:space="preserve">
+    <value>Et necessita</value>
+  </data>
+  <data name="SessionWorking" xml:space="preserve">
+    <value>Treballant</value>
+  </data>
+  <data name="SessionFailed" xml:space="preserve">
+    <value>Amb error</value>
+  </data>
+  <data name="SessionOpen" xml:space="preserve">
+    <value>Oberta</value>
+  </data>
+  <data name="SessionIdle" xml:space="preserve">
+    <value>Inactiva</value>
+  </data>
+  <data name="SessionFinished" xml:space="preserve">
+    <value>Acabada</value>
+  </data>
+  <data name="SessionStopped" xml:space="preserve">
+    <value>Aturada</value>
+  </data>
+  <data name="LocalHelp" xml:space="preserve">
+    <value>Afegeix un agent que funcioni en aquest PC. Udyat només mira si el seu procés o el seu port estan actius.</value>
+  </data>
+  <data name="LocalName" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="LocalTarget" xml:space="preserve">
+    <value>Procés o port</value>
+  </data>
+  <data name="LocalAdd" xml:space="preserve">
+    <value>Afegeix</value>
+  </data>
+  <data name="LocalRemove" xml:space="preserve">
+    <value>Treu</value>
+  </data>
+  <data name="LocalRunning" xml:space="preserve">
+    <value>En marxa</value>
+  </data>
+  <data name="LocalStopped" xml:space="preserve">
+    <value>Aturat</value>
+  </data>
 </root>

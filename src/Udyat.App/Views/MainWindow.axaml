@@ -6,7 +6,7 @@
         Width="560" Height="720" MinWidth="400" MinHeight="360"
         Title="Udyat">
 
-    <!-- Ventana provisional de la F1: el diseño es de Angel (F4) -->
+    <!-- Ventana provisional: el diseño es de Angel (F4) -->
     <DockPanel Margin="20">
         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
             <Button DockPanel.Dock="Right" Content="{Binding Loc.Refresh}" Command="{Binding RefreshCommand}" />
@@ -14,55 +14,119 @@
                        Opacity="0.7" VerticalAlignment="Center" />
         </DockPanel>
 
-        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-            <StackPanel Spacing="12">
-                <ItemsControl ItemsSource="{Binding Notices}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="x:String">
-                            <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,0,0,8" />
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+        <TabControl>
+            <TabItem Header="{Binding Loc.TabLimits}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Spacing="12">
+                        <ItemsControl ItemsSource="{Binding Notices}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
 
-                <ItemsControl ItemsSource="{Binding Pools}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="vm:PoolCardViewModel">
-                            <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,12">
-                                <StackPanel Spacing="12">
-                                    <DockPanel>
-                                        <StackPanel DockPanel.Dock="Right" Opacity="0.7">
-                                            <TextBlock Text="{Binding Quality}" HorizontalAlignment="Right" />
-                                            <TextBlock Text="{Binding ReadAtText}" FontSize="12" HorizontalAlignment="Right" />
-                                        </StackPanel>
-                                        <StackPanel>
-                                            <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="SemiBold" />
-                                            <TextBlock Text="{Binding Subtitle}" IsVisible="{Binding HasSubtitle}" Opacity="0.7" />
-                                        </StackPanel>
-                                    </DockPanel>
-
-                                    <ItemsControl ItemsSource="{Binding Windows}">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate x:DataType="vm:WindowRowViewModel">
-                                                <StackPanel Spacing="4" Margin="0,0,0,8">
-                                                    <DockPanel>
-                                                        <TextBlock DockPanel.Dock="Right" Text="{Binding RemainingText}" />
-                                                        <TextBlock Text="{Binding Label}" />
-                                                    </DockPanel>
-                                                    <ProgressBar Minimum="0" Maximum="100" Value="{Binding RemainingPercent}" />
-                                                    <TextBlock Text="{Binding ResetText}" FontSize="12" Opacity="0.7" />
+                        <ItemsControl ItemsSource="{Binding Pools}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:PoolCardViewModel">
+                                    <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+                                        <StackPanel Spacing="12">
+                                            <DockPanel>
+                                                <StackPanel DockPanel.Dock="Right" Opacity="0.7">
+                                                    <TextBlock Text="{Binding Quality}" HorizontalAlignment="Right" />
+                                                    <TextBlock Text="{Binding ReadAtText}" FontSize="12" HorizontalAlignment="Right" />
                                                 </StackPanel>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="SemiBold" />
+                                                    <TextBlock Text="{Binding Subtitle}" IsVisible="{Binding HasSubtitle}" Opacity="0.7" />
+                                                </StackPanel>
+                                            </DockPanel>
 
-                                    <TextBlock Text="{Binding LimitUnknownText}" IsVisible="{Binding IsLimitUnknown}" TextWrapping="Wrap" />
-                                    <TextBlock Text="{Binding SpentText}" IsVisible="{Binding HasSpent}" TextWrapping="Wrap" Opacity="0.7" />
-                                </StackPanel>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </StackPanel>
-        </ScrollViewer>
+                                            <ItemsControl ItemsSource="{Binding Windows}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:WindowRowViewModel">
+                                                        <StackPanel Spacing="4" Margin="0,0,0,8">
+                                                            <DockPanel>
+                                                                <TextBlock DockPanel.Dock="Right" Text="{Binding RemainingText}" />
+                                                                <TextBlock Text="{Binding Label}" />
+                                                            </DockPanel>
+                                                            <ProgressBar Minimum="0" Maximum="100" Value="{Binding RemainingPercent}" />
+                                                            <TextBlock Text="{Binding ResetText}" FontSize="12" Opacity="0.7" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+
+                                            <TextBlock Text="{Binding LimitUnknownText}" IsVisible="{Binding IsLimitUnknown}" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding SpentText}" IsVisible="{Binding HasSpent}" TextWrapping="Wrap" Opacity="0.7" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{Binding Loc.TabSessions}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel DataContext="{Binding Sessions}" Spacing="12">
+                        <ItemsControl ItemsSource="{Binding Notices}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <ItemsControl ItemsSource="{Binding Rows}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SessionRowViewModel">
+                                    <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="16,12" Margin="0,0,0,8">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding State}" FontWeight="SemiBold" Margin="12,0,0,0" />
+                                            <StackPanel Spacing="4">
+                                                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding Details}" FontSize="12" Opacity="0.7" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{Binding Loc.TabLocalAgents}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel DataContext="{Binding LocalAgents}" Spacing="12">
+                        <TextBlock Text="{Binding Loc.LocalHelp}" TextWrapping="Wrap" />
+                        <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="8">
+                            <TextBox Text="{Binding NewName}" PlaceholderText="{Binding Loc.LocalName}" />
+                            <TextBox Grid.Column="1" Text="{Binding NewTarget}" PlaceholderText="{Binding Loc.LocalTarget}" />
+                            <Button Grid.Column="2" Content="{Binding Loc.LocalAdd}" Command="{Binding AddCommand}" />
+                        </Grid>
+
+                        <ItemsControl ItemsSource="{Binding Rows}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:LocalAgentRowViewModel">
+                                    <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="16,12" Margin="0,0,0,8">
+                                        <DockPanel>
+                                            <Button DockPanel.Dock="Right" Content="{Binding RemoveText}" Command="{Binding RemoveCommand}" />
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding State}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="12,0" />
+                                            <StackPanel Spacing="4">
+                                                <TextBlock Text="{Binding Name}" />
+                                                <TextBlock Text="{Binding Target}" FontSize="12" Opacity="0.7" />
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
     </DockPanel>
 </Window>

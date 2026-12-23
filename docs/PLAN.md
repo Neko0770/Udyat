@@ -55,23 +55,28 @@ También están instalados Copilot CLI y Ollama; quedan para más adelante. WSL:
 | F1-99 | Prueba manual | Angel | hecho | Las cifras coinciden con las de cada IA |
 | F1-EX | Examen de la fase 1 | Angel | hecho | Resultado en el baúl; repaso práctico en Rider hecho antes de la F2 |
 
-### F2 — En vivo y sesiones (estado: en curso)
-Se hace paso a paso: Claude explica la idea, programa el paso y espera a que Angel lo vea claro antes de seguir.
+### F2 — En vivo y sesiones (estado: falta la prueba manual y el examen)
+Datos de sesiones de cada IA:
+
+| IA | De dónde salen | Qué da | Qué no da |
+|----|----------------|--------|-----------|
+| Claude Code | `claude agents --json --all`; el modelo, del registro local de la sesión | Estado, si te necesita, título, proyecto y modelo | El modelo de las de WSL |
+| OpenCode 2 | `opencode api session.list --standalone` | Estado, título, proyecto y modelo, de todos los proyectos | Si espera un permiso: sale como «trabajando» |
+| Antigravity | `agy conversations list` (texto) | Cuáles están abiertas y su título | Si trabaja, el proyecto y el modelo |
 
 | Paso | Título | Ejecutor | Estado | Criterio de aceptación |
 |------|--------|----------|--------|------------------------|
-| F2-01 | Refresco automático cada 5 minutos. Si una consulta falla, se queda la última lectura buena con su hora | Claude | hecho | Tests pasan; la hora de las tarjetas avanza sola |
-| F2-02 | Modelo de sesión en Core: IA, estado (trabajando, esperando, inactiva, fallida, terminada), modelo, proyecto y desde cuándo | Claude | pendiente | Tests pasan |
-| F2-03 | Sesiones de Claude Code (`claude agents --json`). No da el modelo: hay que ver de dónde sacarlo | Claude | pendiente | Coincide con las sesiones abiertas |
-| F2-04 | Sesiones de OpenCode (`opencode api session.list`, que las da de todos los proyectos) | Claude | pendiente | Coincide con las sesiones guardadas |
-| F2-05 | Sesiones de Antigravity (`agy conversations list`). Primero, ver qué da | Claude | pendiente | Lo que dé, o «no disponible» |
-| F2-06 | Lista de sesiones en la ventana, con las que te necesitan arriba | Claude | pendiente | Se ven las sesiones de prueba |
-| F2-EXa | Examen a mitad de fase | Angel | pendiente | Resultado en el baúl |
-| F2-07 | Actualizaciones pendientes de cada IA | Claude | pendiente | Avisa si hay una versión nueva |
-| F2-08 | IAs instaladas dentro de WSL, distribución a distribución y sin contar la de Docker | Claude | pendiente | Aparecen las de Ubuntu |
-| F2-09 | Agentes locales añadidos a mano: nombre y comando o proceso | Claude | pendiente | Se guardan y se ve si están en marcha |
+| F2-01 | Refresco automático: límites cada 5 minutos y sesiones cada minuto. Si falla un límite, se queda la última lectura buena con su hora | Claude | hecho | Tests pasan; la hora de las tarjetas avanza sola |
+| F2-02 | Modelo de sesión en Core y lector que pone primero las que te necesitan | Claude | hecho | Tests pasan |
+| F2-03 | Sesiones de Claude Code con su modelo | Claude | hecho | Coincide con las sesiones abiertas |
+| F2-04 | Sesiones de OpenCode de todos los proyectos | Claude | hecho | Coincide con las sesiones guardadas |
+| F2-05 | Conversaciones abiertas de Antigravity | Claude | hecho | Salen las que estén abiertas |
+| F2-06 | Pestañas en la ventana provisional: límites, sesiones y agentes locales | Claude | hecho | Se ven las sesiones de prueba |
+| F2-07 | Aviso de versiones nuevas (npm y GitHub, cada 6 horas) | Claude | hecho | Avisa si hay una versión nueva |
+| F2-08 | IAs instaladas dentro de WSL, solo en las distribuciones en marcha y sin las de Docker | Claude | hecho | Con Ubuntu abierta, aparecen las suyas |
+| F2-09 | Agentes locales añadidos a mano: nombre y proceso o puerto | Claude | hecho | Se guardan y se ve si están en marcha |
 | F2-99 | Prueba manual | Angel | pendiente | Todo lo anterior funciona en el PC |
-| F2-EX | Examen de la fase 2 | Angel | pendiente | Resultado en el baúl |
+| F2-EX | Examen de la fase 2 (incluye el de mitad de fase) | Angel | pendiente | Resultado en el baúl |
 
 ### Fases siguientes (los pasos se detallan al empezarlas)
 - **F3 — Ritmo y estadísticas:** historial, predicción de cuándo se acaba, «¿Con cuál sigo?» y avisos.
@@ -82,6 +87,12 @@ Se hace paso a paso: Claude explica la idea, programa el paso y espera a que Ang
 Con la F2 terminada, la app ya se puede usar a diario.
 
 ## Registro
+- 2026-12-23: Angel pide la F2 entera de una vez, así que los dos exámenes se juntan en uno. Decisiones:
+  - Los adaptadores reciben **dónde** preguntar (Windows o una distribución de WSL) en cada lectura. El límite es de la cuenta: si una IA está en los dos sitios, se lee solo en Windows.
+  - En WSL solo se mira en las distribuciones en marcha: preguntar en una parada la arrancaría.
+  - Si falla la lectura de las sesiones, no se enseña la anterior: un «trabajando» viejo engaña.
+  - Las sesiones cerradas desaparecen a las 24 horas.
+  - Los agentes locales se comprueban por proceso o puerto, no con un comando: no hay que ejecutar nada cada minuto. Límite: con el proceso `python` no se distingue un agente de otro; ahí se usa el puerto.
 - 2026-12-23: repaso práctico hecho. Empieza la F2. F2-01: cinco minutos entre consultas, porque las IAs también limitan cuántas veces se les pregunta por el uso.
 - 2026-12-23: F1-99 superada. La prueba enseñó que el reinicio de Antigravity con el límite entero no es real: se deja vacío.
 - 2026-12-23: F1-05: `/usage` funciona sin abrir Claude Code y no gasta, así que no hace falta la barra de estado. Se llama con `--safe-mode` (sin hooks ni conectores) y `--no-session-persistence` (sin dejar sesiones en el historial). F1-07: ventana provisional; se actualiza al abrir y con el botón.

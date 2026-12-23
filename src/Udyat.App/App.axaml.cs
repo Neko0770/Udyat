@@ -6,12 +6,17 @@ using Udyat.App.Localization;
 using Udyat.App.ViewModels;
 using Udyat.App.Views;
 using Udyat.Core.Detection;
+using Udyat.Core.Local;
+using Udyat.Core.Sessions;
+using Udyat.Core.Updates;
 using Udyat.Core.Usage;
 using Udyat.Providers;
 using Udyat.Providers.Antigravity;
 using Udyat.Providers.Claude;
 using Udyat.Providers.Commands;
+using Udyat.Providers.Local;
 using Udyat.Providers.OpenCode;
+using Udyat.Providers.Updates;
 using Udyat.Providers.Wsl;
 
 namespace Udyat.App;
@@ -39,17 +44,26 @@ public partial class App : Application
     private static MainViewModel CreateMainViewModel()
     {
         var time = TimeProvider.System;
+        var localizer = new Localizer(CultureInfo.CurrentUICulture);
         var hosts = new WslHostFinder(new ProcessCommandRunner());
-        IUsageSource[] sources =
+
+        var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("Udyat"); // GitHub no contesta si no se le dice quién pregunta
+
+        IUsageSource[] usage = [new ClaudeUsageSource(time), new AntigravityUsageSource(time), new OpenCodeUsageSource(time)];
+        ISessionSource[] sessions =
         [
-            new ClaudeUsageSource(time),
-            new AntigravityUsageSource(time),
-            new OpenCodeUsageSource(time),
+            new ClaudeSessionSource(ClaudeTranscripts.Local),
+            new AntigravitySessionSource(),
+            new OpenCodeSessionSource(time),
         ];
 
         return new MainViewModel(
-            new UsageReader(new ToolDetector(hosts), KnownTools.All, sources),
+            new UsageReader(new ToolDetector(hosts), KnownTools.All, usage),
+            new UpdateReader(OnlineVersionSource.ForKnownTools(http), time),
+            new SessionsViewModel(new SessionReader(hosts, sessions, time), localizer),
+            new LocalAgentsViewModel(new LocalAgentMonitor(JsonLocalAgentStore.ForCurrentUser(), new LocalMachine()), localizer),
             time,
-            new Localizer(CultureInfo.CurrentUICulture));
+            localizer);
     }
 }
