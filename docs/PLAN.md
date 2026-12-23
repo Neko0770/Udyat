@@ -38,10 +38,10 @@ Datos reales de cada IA (sonda del 2026-12-23):
 | IA | Límite | Reinicio | De dónde sale | Avisos |
 |----|--------|----------|---------------|--------|
 | Antigravity 1.6.3 | Oficial: lo que queda, semanal y de 5 h, por grupo de modelos | Sí, pero no aparece hasta que se empieza a gastar | `agy usage --json` | El JSON no está documentado y puede cambiar |
-| Claude Code 2.1.353 | Oficial: lo gastado, semanal y de 5 h | Sí | Barra de estado (`rate_limits`) | Solo llega tras una respuesta. Se está mirando si `claude -p "/usage"` lo evita |
+| Claude Code 2.1.353 | Oficial: lo gastado, semanal y de 5 h | Sí | `claude -p "/usage" --output-format json` | No gasta. Es texto pensado para personas: puede cambiar |
 | OpenCode 2.6 | No lo da | — | `opencode stats --json` | Solo tokens y sesiones |
 
-También están instalados Copilot CLI y Ollama; quedan para más adelante. WSL no respondió a la sonda (se mira para la F2).
+También están instalados Copilot CLI y Ollama; quedan para más adelante. WSL: la distribución por defecto puede ser `docker-desktop`, que no tiene bash; en la F2 hay que preguntar a cada distribución por su nombre.
 
 | Paso | Título | Ejecutor | Estado | Criterio de aceptación |
 |------|--------|----------|--------|------------------------|
@@ -49,9 +49,9 @@ También están instalados Copilot CLI y Ollama; quedan para más adelante. WSL 
 | F1-02 | Modelos de Core: IA, bolsa de límite (varias IAs pueden compartirla), ventana y calidad del dato | Claude | hecho | Tests pasan |
 | F1-03 | Lanzar comandos con tiempo máximo y detectar qué está instalado de verdad (una carpeta sola no cuenta) | Claude | hecho | Tests con un lanzador falso pasan |
 | F1-04 | Adaptador de Antigravity | Claude | hecho | Tests con respuestas inventadas; coincide con `agy usage` |
-| F1-05 | Adaptador de Claude. Usa su barra de estado: hay que decidir cómo convivir con una que ya exista | Claude | pendiente | Coincide con `/usage` |
+| F1-05 | Adaptador de Claude con `/usage`, sin tocar la configuración del usuario | Claude | hecho | Coincide con `/usage` |
 | F1-06 | Adaptador de OpenCode 2 | Claude | hecho | Tokens y número de sesiones de 7 días; límite «desconocido» |
-| F1-07 | Idiomas (es, en, ca) y ventana provisional con una tarjeta por bolsa | Claude | pendiente | Se ven las tres IAs |
+| F1-07 | Idiomas (es, en, ca, según el de Windows) y ventana provisional con una tarjeta por bolsa | Claude | hecho | Se ven las tres IAs |
 | F1-99 | Prueba manual | Angel | pendiente | Las cifras coinciden con las de cada IA |
 | F1-EX | Examen de la fase 1 | Angel | pendiente | Resultado en el baúl |
 
@@ -65,6 +65,7 @@ También están instalados Copilot CLI y Ollama; quedan para más adelante. WSL 
 Con la F2 terminada, la app ya se puede usar a diario.
 
 ## Registro
+- 2026-12-23: F1-05: `/usage` funciona sin abrir Claude Code y no gasta, así que no hace falta la barra de estado. Se llama con `--safe-mode` (sin hooks ni conectores) y `--no-session-persistence` (sin dejar sesiones en el historial). F1-07: ventana provisional; se actualiza al abrir y con el botón.
 - 2026-12-23: sonda ejecutada. F1-04: el reinicio de una ventana puede faltar. F1-06: OpenCode no da límite, así que la bolsa lleva lo gastado; la lista de sesiones pasa a la F2, porque OpenCode solo la da por proyecto.
 - 2026-12-23: F0 cerrada (CI en verde y examen). F1-02: una bolsa sin ventanas es un límite desconocido, y la calidad del dato (oficial, estimado, antiguo, desconocido) se calcula al enseñarlo. F1-03: una IA está instalada si su comando contesta a `--version`; una carpeta sola no cuenta.
 - 2026-12-23: idea, nombre (Udyat, el Ojo de Horus) y plan por fases. Estructura de la F0 con las mismas versiones que Drydock. `Udyat.Data` y `android/` se crearán cuando hagan falta.
