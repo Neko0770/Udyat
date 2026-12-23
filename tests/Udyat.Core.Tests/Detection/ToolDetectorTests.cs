@@ -41,26 +41,20 @@ public class ToolDetectorTests
     }
 
     [Fact]
-    public async Task Tools_keep_their_order()
+    public async Task Windows_goes_first_and_wsl_only_has_what_is_installed()
     {
         var second = new ToolDefinition(new AiTool("second", "Second"), "second");
-        var detector = new ToolDetector(new FakeRunner(new CommandResult(CommandStatus.NotFound)));
+        var windows = new CommandHost(null, new FakeRunner(new CommandResult(CommandStatus.NotFound)));
+        var empty = new CommandHost("Empty", new FakeRunner(new CommandResult(CommandStatus.NotFound)));
+        var ubuntu = new CommandHost("Ubuntu", new FakeRunner(new CommandResult(CommandStatus.Finished)));
 
-        var tools = await detector.DetectAsync([Example, second]);
+        var tools = await new ToolDetector(new FakeHosts(windows, empty, ubuntu)).DetectAsync([Example, second]);
 
-        Assert.Equal(["example", "second"], tools.Select(tool => tool.Tool.Id));
+        Assert.Equal(
+            [("example", null), ("second", null), ("example", "Ubuntu"), ("second", "Ubuntu")],
+            tools.Select(tool => (tool.Tool.Id, tool.Host.Distribution)));
     }
 
     private static async Task<DetectedTool> DetectAsync(CommandResult result) =>
-        Assert.Single(await new ToolDetector(new FakeRunner(result)).DetectAsync([Example]));
-
-    // Contesta siempre lo mismo sin lanzar ningún programa
-    private sealed class FakeRunner(CommandResult result) : ICommandRunner
-    {
-        public Task<CommandResult> RunAsync(
-            string command,
-            IReadOnlyList<string> arguments,
-            TimeSpan timeout,
-            CancellationToken cancellationToken = default) => Task.FromResult(result);
-    }
+        Assert.Single(await new ToolDetector(new FakeHosts(new CommandHost(null, new FakeRunner(result)))).DetectAsync([Example]));
 }

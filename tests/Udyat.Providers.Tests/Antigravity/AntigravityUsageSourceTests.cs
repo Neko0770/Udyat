@@ -76,5 +76,5 @@ public class AntigravityUsageSourceTests
     }
 
     private static Task<IReadOnlyList<LimitPool>> ReadAsync(ICommandRunner runner) =>
-        new AntigravityUsageSource(runner, new FixedTime()).ReadAsync();
+        new AntigravityUsageSource(new FixedTime()).ReadAsync(runner);
 }

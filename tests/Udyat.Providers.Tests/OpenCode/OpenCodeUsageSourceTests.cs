@@ -41,5 +41,5 @@ public class OpenCodeUsageSourceTests
     }
 
     private static async Task<LimitPool> ReadAsync(ICommandRunner runner) =>
-        Assert.Single(await new OpenCodeUsageSource(runner, new FixedTime()).ReadAsync());
+        Assert.Single(await new OpenCodeUsageSource(new FixedTime()).ReadAsync(runner));
 }

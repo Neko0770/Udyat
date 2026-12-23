@@ -69,14 +69,14 @@ public class ClaudeUsageSourceTests
     [Fact]
     public async Task An_answer_that_is_not_json_is_unknown()
     {
-        var source = new ClaudeUsageSource(FakeRunner.Printing("error: unknown option"), new FixedTime());
+        var runner = FakeRunner.Printing("error: unknown option");
 
-        Assert.Empty(Assert.Single(await source.ReadAsync()).Windows);
+        Assert.Empty(Assert.Single(await new ClaudeUsageSource(new FixedTime()).ReadAsync(runner)).Windows);
     }
 
     private static Task<IReadOnlyList<LimitPool>> ReadAsync(string text)
     {
         var output = JsonSerializer.Serialize(new { type = "result", is_error = false, result = text });
-        return new ClaudeUsageSource(FakeRunner.Printing(output), new FixedTime()).ReadAsync();
+        return new ClaudeUsageSource(new FixedTime()).ReadAsync(FakeRunner.Printing(output));
     }
 }

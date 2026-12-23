@@ -12,6 +12,7 @@ using Udyat.Providers.Antigravity;
 using Udyat.Providers.Claude;
 using Udyat.Providers.Commands;
 using Udyat.Providers.OpenCode;
+using Udyat.Providers.Wsl;
 
 namespace Udyat.App;
 
@@ -38,16 +39,16 @@ public partial class App : Application
     private static MainViewModel CreateMainViewModel()
     {
         var time = TimeProvider.System;
-        var runner = new ProcessCommandRunner();
+        var hosts = new WslHostFinder(new ProcessCommandRunner());
         IUsageSource[] sources =
         [
-            new ClaudeUsageSource(runner, time),
-            new AntigravityUsageSource(runner, time),
-            new OpenCodeUsageSource(runner, time),
+            new ClaudeUsageSource(time),
+            new AntigravityUsageSource(time),
+            new OpenCodeUsageSource(time),
         ];
 
         return new MainViewModel(
-            new UsageReader(new ToolDetector(runner), KnownTools.All, sources),
+            new UsageReader(new ToolDetector(hosts), KnownTools.All, sources),
             time,
             new Localizer(CultureInfo.CurrentUICulture));
     }

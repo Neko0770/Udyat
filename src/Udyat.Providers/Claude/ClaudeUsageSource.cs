@@ -10,7 +10,7 @@ namespace Udyat.Providers.Claude;
 /// Lee los límites de Claude pidiéndole «/usage» a Claude Code sin abrirlo. No hace ninguna pregunta al
 /// modelo, así que no gasta. La respuesta es el texto que vería una persona: se busca en él lo que hace falta.
 /// </summary>
-public sealed partial class ClaudeUsageSource(ICommandRunner runner, TimeProvider time) : IUsageSource
+public sealed partial class ClaudeUsageSource(TimeProvider time) : IUsageSource
 {
     private const string AllModels = "all models";
 
@@ -24,7 +24,9 @@ public sealed partial class ClaudeUsageSource(ICommandRunner runner, TimeProvide
 
     public AiTool Tool => KnownTools.Claude;
 
-    public async Task<IReadOnlyList<LimitPool>> ReadAsync(CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<LimitPool>> ReadAsync(
+        ICommandRunner runner,
+        CancellationToken cancellationToken = default)
     {
         var result = await runner.RunAsync("claude", Arguments, Timeout, cancellationToken);
         var now = time.GetUtcNow();

@@ -9,12 +9,16 @@ public class UsageReaderTests
     private static readonly DateTimeOffset Now = new(2026, 1, 1, 12, 0, 0, TimeSpan.Zero);
     private static readonly AiTool Tool = new("example", "Example");
 
-    private readonly FakeRunner _runner = new();
+    private readonly FakeRunner _runner = Installed();
+    private readonly FakeHosts _hosts;
     private readonly FakeSource _source = new();
     private readonly UsageReader _reader;
 
-    public UsageReaderTests() =>
-        _reader = new UsageReader(new ToolDetector(_runner), [new ToolDefinition(Tool, "example")], [_source]);
+    public UsageReaderTests()
+    {
+        _hosts = new FakeHosts(new CommandHost(null, _runner));
+        _reader = new UsageReader(new ToolDetector(_hosts), [new ToolDefinition(Tool, "example")], [_source]);
+    }
 
     [Fact]
     public async Task A_tool_that_works_is_read()
@@ -30,12 +34,12 @@ public class UsageReaderTests
     [Fact]
     public async Task A_tool_that_is_not_installed_is_not_asked()
     {
-        _runner.Status = CommandStatus.NotFound;
+        _runner.Result = new CommandResult(CommandStatus.NotFound);
 
         var snapshot = await _reader.ReadAsync();
 
         Assert.Empty(snapshot.Pools);
-        Assert.False(_source.WasRead);
+        Assert.Null(_source.AskedWith);
     }
 
     [Fact]
@@ -57,7 +61,7 @@ public class UsageReaderTests
     {
         var good = _source.Answer = Limit(used: 40);
         await _reader.ReadAsync();
-        _runner.Status = CommandStatus.TimedOut;
+        _runner.Result = new CommandResult(CommandStatus.TimedOut);
 
         Assert.Same(good, Assert.Single((await _reader.ReadAsync()).Pools));
     }
@@ -77,26 +81,39 @@ public class UsageReaderTests
     {
         _source.Answer = Limit(used: 40);
         await _reader.ReadAsync();
-        _runner.Status = CommandStatus.NotFound;
+        _runner.Result = new CommandResult(CommandStatus.NotFound);
         await _reader.ReadAsync();
-        _runner.Status = CommandStatus.TimedOut;
+        _runner.Result = new CommandResult(CommandStatus.TimedOut);
 
         Assert.Empty((await _reader.ReadAsync()).Pools);
     }
 
+    [Fact]
+    public async Task A_tool_in_windows_and_wsl_is_only_asked_in_windows()
+    {
+        _source.Answer = Limit(used: 40);
+        _hosts.Hosts.Add(new CommandHost("Ubuntu", Installed()));
+
+        Assert.Single((await _reader.ReadAsync()).Pools);
+        Assert.Same(_runner, _source.AskedWith);
+    }
+
+    [Fact]
+    public async Task A_tool_that_is_only_in_wsl_keeps_its_last_reading_when_wsl_stops()
+    {
+        var good = _source.Answer = Limit(used: 40);
+        _runner.Result = new CommandResult(CommandStatus.NotFound);
+        _hosts.Hosts.Add(new CommandHost("Ubuntu", Installed()));
+        await _reader.ReadAsync();
+        _hosts.Hosts.RemoveAt(1);
+
+        Assert.Same(good, Assert.Single((await _reader.ReadAsync()).Pools));
+    }
+
+    private static FakeRunner Installed() => new(new CommandResult(CommandStatus.Finished));
+
     private static LimitPool Limit(double used) =>
         LimitPool.Unknown(Tool, Now) with { Windows = [new UsageWindow(TimeSpan.FromHours(5), used, Now.AddHours(3))] };
-
-    private sealed class FakeRunner : ICommandRunner
-    {
-        public CommandStatus Status { get; set; } = CommandStatus.Finished;
-
-        public Task<CommandResult> RunAsync(
-            string command,
-            IReadOnlyList<string> arguments,
-            TimeSpan timeout,
-            CancellationToken cancellationToken = default) => Task.FromResult(new CommandResult(Status));
-    }
 
     private sealed class FakeSource : IUsageSource
     {
@@ -104,11 +121,13 @@ public class UsageReaderTests
 
         public LimitPool Answer { get; set; } = LimitPool.Unknown(UsageReaderTests.Tool, Now);
 
-        public bool WasRead { get; private set; }
+        public ICommandRunner? AskedWith { get; private set; }
 
-        public Task<IReadOnlyList<LimitPool>> ReadAsync(CancellationToken cancellationToken = default)
+        public Task<IReadOnlyList<LimitPool>> ReadAsync(
+            ICommandRunner runner,
+            CancellationToken cancellationToken = default)
         {
-            WasRead = true;
+            AskedWith = runner;
             return Task.FromResult<IReadOnlyList<LimitPool>>([Answer]);
         }
     }

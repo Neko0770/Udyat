@@ -1,3 +1,4 @@
+using Udyat.Core.Commands;
 using Udyat.Core.Usage;
 
 namespace Udyat.Core.Detection;
@@ -19,6 +20,7 @@ public enum ToolState
 }
 
 /// <param name="Tool">La IA.</param>
+/// <param name="Host">Dónde se ha buscado.</param>
 /// <param name="State">Su situación.</param>
 /// <param name="Version">Versión instalada, o nulo si no se ha podido saber.</param>
-public sealed record DetectedTool(AiTool Tool, ToolState State, string? Version = null);
+public sealed record DetectedTool(AiTool Tool, CommandHost Host, ToolState State, string? Version = null);

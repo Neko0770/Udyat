@@ -8,14 +8,16 @@ namespace Udyat.Providers.Antigravity;
 /// Lee los límites de Antigravity con su comando oficial, «agy usage --json» (desde la versión 1.5.22).
 /// Cada grupo de modelos tiene su propio límite, así que cada grupo es una bolsa.
 /// </summary>
-public sealed class AntigravityUsageSource(ICommandRunner runner, TimeProvider time) : IUsageSource
+public sealed class AntigravityUsageSource(TimeProvider time) : IUsageSource
 {
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(30);
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower };
 
     public AiTool Tool => KnownTools.Antigravity;
 
-    public async Task<IReadOnlyList<LimitPool>> ReadAsync(CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<LimitPool>> ReadAsync(
+        ICommandRunner runner,
+        CancellationToken cancellationToken = default)
     {
         var result = await runner.RunAsync("agy", ["usage", "--json"], Timeout, cancellationToken);
         var now = time.GetUtcNow();

@@ -8,7 +8,7 @@ namespace Udyat.Providers.OpenCode;
 /// Lee lo gastado en OpenCode 2 con «opencode stats --json». OpenCode no dice cuánto queda de sus modelos
 /// gratuitos, así que su límite es siempre desconocido.
 /// </summary>
-public sealed class OpenCodeUsageSource(ICommandRunner runner, TimeProvider time) : IUsageSource
+public sealed class OpenCodeUsageSource(TimeProvider time) : IUsageSource
 {
     private const int Days = 7;
 
@@ -20,7 +20,9 @@ public sealed class OpenCodeUsageSource(ICommandRunner runner, TimeProvider time
 
     public AiTool Tool => KnownTools.OpenCode;
 
-    public async Task<IReadOnlyList<LimitPool>> ReadAsync(CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<LimitPool>> ReadAsync(
+        ICommandRunner runner,
+        CancellationToken cancellationToken = default)
     {
         var result = await runner.RunAsync("opencode", Arguments, Timeout, cancellationToken);
 

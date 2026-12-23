@@ -1,43 +1,43 @@
-using System.Text.RegularExpressions;
 using Udyat.Core.Commands;
 
 namespace Udyat.Core.Detection;
 
 /// <summary>
-/// Averigua qué IAs están instaladas preguntándoles su versión.
+/// Averigua qué IAs están instaladas preguntándoles su versión, en Windows y en cada distribución de WSL.
 /// No mira carpetas: al desinstalar una herramienta, muchas veces su carpeta se queda.
 /// </summary>
-public sealed partial class ToolDetector(ICommandRunner runner)
+public sealed class ToolDetector(IHostFinder finder)
 {
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(20);
 
-    /// <summary>Comprueba todas a la vez y las devuelve en el mismo orden.</summary>
+    /// <summary>
+    /// Comprueba todas a la vez. Primero salen las de Windows, estén o no, y después las que haya en WSL.
+    /// </summary>
     public async Task<IReadOnlyList<DetectedTool>> DetectAsync(
-        IEnumerable<ToolDefinition> definitions,
-        CancellationToken cancellationToken = default) =>
-        await Task.WhenAll(definitions.Select(definition => DetectAsync(definition, cancellationToken)));
-
-    private async Task<DetectedTool> DetectAsync(ToolDefinition definition, CancellationToken cancellationToken)
+        IReadOnlyList<ToolDefinition> definitions,
+        CancellationToken cancellationToken = default)
     {
-        var result = await runner.RunAsync(definition.Command, ["--version"], Timeout, cancellationToken);
+        var hosts = await finder.FindAsync(cancellationToken);
+        var tools = await Task.WhenAll(hosts.SelectMany(host =>
+            definitions.Select(definition => DetectAsync(host, definition, cancellationToken))));
+
+        return tools.Where(tool => tool.Host.Distribution is null || tool.State != ToolState.NotInstalled).ToList();
+    }
+
+    private static async Task<DetectedTool> DetectAsync(
+        CommandHost host,
+        ToolDefinition definition,
+        CancellationToken cancellationToken)
+    {
+        var result = await host.Runner.RunAsync(definition.Command, ["--version"], Timeout, cancellationToken);
 
         if (result.Status == CommandStatus.NotFound)
         {
-            return new DetectedTool(definition.Tool, ToolState.NotInstalled);
+            return new DetectedTool(definition.Tool, host, ToolState.NotInstalled);
         }
 
         return result.Succeeded
-            ? new DetectedTool(definition.Tool, ToolState.Ready, ParseVersion(result.Output))
-            : new DetectedTool(definition.Tool, ToolState.NotResponding);
+            ? new DetectedTool(definition.Tool, host, ToolState.Ready, ToolVersion.Find(result.Output))
+            : new DetectedTool(definition.Tool, host, ToolState.NotResponding);
     }
-
-    // Cada herramienta la escribe a su manera: «2.1.3 (Claude Code)», «v1.5.22»…
-    private static string? ParseVersion(string output)
-    {
-        var match = VersionPattern().Match(output);
-        return match.Success ? match.Value : null;
-    }
-
-    [GeneratedRegex(@"\d+\.\d+(\.\d+)?(-[0-9A-Za-z.]+)?")]
-    private static partial Regex VersionPattern();
 }
