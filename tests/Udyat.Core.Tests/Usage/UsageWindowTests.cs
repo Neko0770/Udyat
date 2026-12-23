@@ -28,4 +28,12 @@ public class UsageWindowTests
 
         Assert.Equal(expected, window.HasReset(Reset.AddMinutes(minutesAfterReset)));
     }
+
+    [Fact]
+    public void Without_a_reset_time_it_never_counts_as_reset()
+    {
+        var window = new UsageWindow(TimeSpan.FromHours(5), 0, ResetsAt: null);
+
+        Assert.False(window.HasReset(Reset));
+    }
 }

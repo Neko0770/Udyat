@@ -33,16 +33,24 @@ App de escritorio para Windows 10/11 que detecta sola las IAs instaladas y muest
 | F0-EX | Examen de la fase 0 | Angel | hecho | Resultado en el baúl; lo fallado vuelve a salir en F1-EX |
 
 ### F1 — Detección y uso (estado: en curso)
-F1-02 y F1-03 no dependen de la sonda y se hacen antes. Los adaptadores (F1-04 a F1-06) sí la necesitan.
+Datos reales de cada IA (sonda del 2026-12-23):
+
+| IA | Límite | Reinicio | De dónde sale | Avisos |
+|----|--------|----------|---------------|--------|
+| Antigravity 1.6.3 | Oficial: lo que queda, semanal y de 5 h, por grupo de modelos | Sí, pero no aparece hasta que se empieza a gastar | `agy usage --json` | El JSON no está documentado y puede cambiar |
+| Claude Code 2.1.353 | Oficial: lo gastado, semanal y de 5 h | Sí | Barra de estado (`rate_limits`) | Solo llega tras una respuesta. Se está mirando si `claude -p "/usage"` lo evita |
+| OpenCode 2.6 | No lo da | — | `opencode stats --json` | Solo tokens y sesiones |
+
+También están instalados Copilot CLI y Ollama; quedan para más adelante. WSL no respondió a la sonda (se mira para la F2).
 
 | Paso | Título | Ejecutor | Estado | Criterio de aceptación |
 |------|--------|----------|--------|------------------------|
-| F1-01 | Ejecutar la sonda en el PC y decidir qué se puede prometer de cada IA | Angel y Claude | pendiente | Tabla de datos reales por IA en este plan |
+| F1-01 | Ejecutar la sonda en el PC y decidir qué se puede prometer de cada IA | Angel y Claude | hecho | Tabla de datos reales por IA en este plan |
 | F1-02 | Modelos de Core: IA, bolsa de límite (varias IAs pueden compartirla), ventana y calidad del dato | Claude | hecho | Tests pasan |
 | F1-03 | Lanzar comandos con tiempo máximo y detectar qué está instalado de verdad (una carpeta sola no cuenta) | Claude | hecho | Tests con un lanzador falso pasan |
-| F1-04 | Adaptador de Antigravity | Claude | pendiente | Tests con respuestas inventadas; coincide con `agy usage` |
+| F1-04 | Adaptador de Antigravity | Claude | hecho | Tests con respuestas inventadas; coincide con `agy usage` |
 | F1-05 | Adaptador de Claude. Usa su barra de estado: hay que decidir cómo convivir con una que ya exista | Claude | pendiente | Coincide con `/usage` |
-| F1-06 | Adaptador de OpenCode | Claude | pendiente | Tokens y sesiones; límite «desconocido» si no lo da |
+| F1-06 | Adaptador de OpenCode 2 | Claude | hecho | Tokens y número de sesiones de 7 días; límite «desconocido» |
 | F1-07 | Idiomas (es, en, ca) y ventana provisional con una tarjeta por bolsa | Claude | pendiente | Se ven las tres IAs |
 | F1-99 | Prueba manual | Angel | pendiente | Las cifras coinciden con las de cada IA |
 | F1-EX | Examen de la fase 1 | Angel | pendiente | Resultado en el baúl |
@@ -57,5 +65,6 @@ F1-02 y F1-03 no dependen de la sonda y se hacen antes. Los adaptadores (F1-04 a
 Con la F2 terminada, la app ya se puede usar a diario.
 
 ## Registro
+- 2026-12-23: sonda ejecutada. F1-04: el reinicio de una ventana puede faltar. F1-06: OpenCode no da límite, así que la bolsa lleva lo gastado; la lista de sesiones pasa a la F2, porque OpenCode solo la da por proyecto.
 - 2026-12-23: F0 cerrada (CI en verde y examen). F1-02: una bolsa sin ventanas es un límite desconocido, y la calidad del dato (oficial, estimado, antiguo, desconocido) se calcula al enseñarlo. F1-03: una IA está instalada si su comando contesta a `--version`; una carpeta sola no cuenta.
 - 2026-12-23: idea, nombre (Udyat, el Ojo de Horus) y plan por fases. Estructura de la F0 con las mismas versiones que Drydock. `Udyat.Data` y `android/` se crearán cuando hagan falta.

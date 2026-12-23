@@ -10,14 +10,20 @@ namespace Udyat.Core.Usage;
 /// <param name="Windows">Ventanas del límite. Vacío si la IA no dice cuánto queda.</param>
 /// <param name="ReadAt">Cuándo se leyó el dato.</param>
 /// <param name="IsEstimated">Verdadero si lo ha calculado Udyat y no lo da la IA.</param>
+/// <param name="Spent">Lo gastado, si se sabe. Sirve sobre todo cuando no se conoce el límite.</param>
 public sealed record LimitPool(
     string Id,
     string Name,
     IReadOnlyList<AiTool> Tools,
     IReadOnlyList<UsageWindow> Windows,
     DateTimeOffset ReadAt,
-    bool IsEstimated = false)
+    bool IsEstimated = false,
+    SpentUsage? Spent = null)
 {
+    /// <summary>La bolsa de una IA de la que no se ha podido saber cuánto queda.</summary>
+    public static LimitPool Unknown(AiTool tool, DateTimeOffset readAt, SpentUsage? spent = null) =>
+        new(tool.Id, tool.Name, [tool], [], readAt, Spent: spent);
+
     /// <summary>
     /// La ventana que antes te va a parar: de las que siguen en marcha, la que menos tiene.
     /// Nulo si no hay ninguna.
