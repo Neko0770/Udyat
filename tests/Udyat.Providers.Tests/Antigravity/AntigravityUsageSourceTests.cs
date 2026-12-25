@@ -75,6 +75,10 @@ public class AntigravityUsageSourceTests
         Assert.Empty(pool.Windows);
     }
 
-    private static Task<IReadOnlyList<LimitPool>> ReadAsync(ICommandRunner runner) =>
-        new AntigravityUsageSource(new FixedTime()).ReadAsync(runner);
+    [Fact]
+    public async Task If_it_is_not_installed_there_is_no_pool() =>
+        Assert.Null(await new AntigravityUsageSource(new FixedTime()).ReadAsync(new FakeRunner(new CommandResult(CommandStatus.NotFound))));
+
+    private static async Task<IReadOnlyList<LimitPool>> ReadAsync(ICommandRunner runner) =>
+        await new AntigravityUsageSource(new FixedTime()).ReadAsync(runner) ?? [];
 }

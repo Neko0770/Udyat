@@ -71,12 +71,16 @@ public class ClaudeUsageSourceTests
     {
         var runner = FakeRunner.Printing("error: unknown option");
 
-        Assert.Empty(Assert.Single(await new ClaudeUsageSource(new FixedTime()).ReadAsync(runner)).Windows);
+        Assert.Empty(Assert.Single(await new ClaudeUsageSource(new FixedTime()).ReadAsync(runner) ?? []).Windows);
     }
 
-    private static Task<IReadOnlyList<LimitPool>> ReadAsync(string text)
+    [Fact]
+    public async Task If_it_is_not_installed_there_is_no_pool() =>
+        Assert.Null(await new ClaudeUsageSource(new FixedTime()).ReadAsync(new FakeRunner(new CommandResult(CommandStatus.NotFound))));
+
+    private static async Task<IReadOnlyList<LimitPool>> ReadAsync(string text)
     {
         var output = JsonSerializer.Serialize(new { type = "result", is_error = false, result = text });
-        return new ClaudeUsageSource(new FixedTime()).ReadAsync(FakeRunner.Printing(output));
+        return await new ClaudeUsageSource(new FixedTime()).ReadAsync(FakeRunner.Printing(output)) ?? [];
     }
 }

@@ -5,9 +5,14 @@ namespace Udyat.Core.Commands;
 /// <param name="Runner">Con qué se ejecutan los comandos en ese sitio.</param>
 public sealed record CommandHost(string? Distribution, ICommandRunner Runner);
 
-/// <summary>Busca los sitios donde se puede preguntar ahora mismo.</summary>
+/// <summary>
+/// Los sitios donde se puede preguntar ahora mismo. Windows va aparte porque está siempre: así no hay que
+/// esperar a saber qué hay en WSL para empezar.
+/// </summary>
 public interface IHostFinder
 {
-    /// <summary>Windows siempre es el primero.</summary>
-    Task<IReadOnlyList<CommandHost>> FindAsync(CancellationToken cancellationToken = default);
+    CommandHost Windows { get; }
+
+    /// <summary>Las distribuciones de WSL que estén en marcha.</summary>
+    Task<IReadOnlyList<CommandHost>> FindDistributionsAsync(CancellationToken cancellationToken = default);
 }

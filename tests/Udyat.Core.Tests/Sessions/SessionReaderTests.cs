@@ -8,7 +8,7 @@ public class SessionReaderTests
 {
     private static readonly DateTimeOffset Now = new(2026, 1, 1, 12, 0, 0, TimeSpan.Zero);
     private static readonly AiTool Tool = new("example", "Example");
-    private static readonly CommandHost Windows = new(null, new FakeRunner(new CommandResult(CommandStatus.Finished)));
+    private static readonly FakeRunner Runner = new(new CommandResult(CommandStatus.Finished));
 
     [Fact]
     public async Task The_ones_that_need_you_go_first_and_then_the_most_recent()
@@ -37,14 +37,38 @@ public class SessionReaderTests
     public async Task A_tool_that_fails_is_named_and_does_not_hide_the_others()
     {
         var reader = new SessionReader(
-            new FakeHosts(Windows),
-            [new FakeSource(null), new FakeSource([Session("ok", SessionState.Working, hoursAgo: 0)])],
+            new FakeHosts(Runner),
+            [new FakeSource(null), new FakeSource([Session("ok", SessionState.Working, hoursAgo: 0)], "other")],
             new FixedTime());
 
-        var snapshot = await reader.ReadAsync();
+        var snapshot = await reader.ReadAsync().LastAsync();
 
         Assert.Equal((Tool, null), Assert.Single(snapshot.Failed));
         Assert.Equal("ok", Assert.Single(snapshot.Sessions).Id);
+    }
+
+    [Fact]
+    public async Task What_answers_first_is_shown_without_waiting_for_the_rest()
+    {
+        var reader = new SessionReader(
+            new FakeHosts(Runner, new CommandHost("Ubuntu", Runner)),
+            [new FakeSource([Session("windows", SessionState.Working, hoursAgo: 1)])],
+            new FixedTime());
+
+        var snapshots = await reader.ReadAsync().ToListAsync();
+
+        Assert.Equal([(1, false), (2, true)], snapshots.Select(snapshot => (snapshot.Sessions.Count, snapshot.IsComplete)));
+    }
+
+    [Fact]
+    public async Task When_wsl_stops_its_sessions_disappear()
+    {
+        var hosts = new FakeHosts(Runner, new CommandHost("Ubuntu", Runner));
+        var reader = new SessionReader(hosts, [new FakeSource([])], new FixedTime());
+        Assert.Single((await reader.ReadAsync().LastAsync()).Sessions);
+        hosts.Distributions.Clear();
+
+        Assert.Empty((await reader.ReadAsync().LastAsync()).Sessions);
     }
 
     [Theory]
@@ -55,18 +79,19 @@ public class SessionReaderTests
         Assert.Equal(project, AgentSession.ProjectFrom(path));
 
     private static Task<SessionSnapshot> ReadAsync(params AgentSession[] sessions) =>
-        new SessionReader(new FakeHosts(Windows), [new FakeSource(sessions)], new FixedTime()).ReadAsync();
+        new SessionReader(new FakeHosts(Runner), [new FakeSource(sessions)], new FixedTime()).ReadAsync().LastAsync().AsTask();
 
     private static AgentSession Session(string id, SessionState state, int hoursAgo) =>
         new(Tool, null, id, state, ActiveAt: Now.AddHours(-hoursAgo));
 
-    private sealed class FakeSource(IReadOnlyList<AgentSession>? answer) : ISessionSource
+    private sealed class FakeSource(IReadOnlyList<AgentSession>? answer, string id = "example") : ISessionSource
     {
-        public AiTool Tool => SessionReaderTests.Tool;
+        public AiTool Tool { get; } = new(id, "Example");
 
         public Task<IReadOnlyList<AgentSession>?> ReadAsync(
             CommandHost host,
-            CancellationToken cancellationToken = default) => Task.FromResult(answer);
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(host.Distribution is null ? answer : [Session(host.Distribution, SessionState.Working, hoursAgo: 0)]);
     }
 
     private sealed class FixedTime : TimeProvider

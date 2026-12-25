@@ -7,7 +7,7 @@ public class ProcessCommandRunnerTests
 {
     private static readonly TimeSpan LongTimeout = TimeSpan.FromMinutes(1);
 
-    private readonly ProcessCommandRunner _runner = new();
+    private readonly ProcessCommandRunner _runner = new(Path.GetTempPath());
 
     [Fact]
     public async Task Returns_what_the_command_prints()

@@ -123,4 +123,28 @@
   <data name="LocalStopped" xml:space="preserve">
     <value>Aturat</value>
   </data>
+  <data name="AgyConnect" xml:space="preserve">
+    <value>Connecta amb Antigravity</value>
+  </data>
+  <data name="AgyOn" xml:space="preserve">
+    <value>Connectat</value>
+  </data>
+  <data name="AgyOff" xml:space="preserve">
+    <value>Sense connectar</value>
+  </data>
+  <data name="AgyDisconnected" xml:space="preserve">
+    <value>Per si sol, Antigravity només diu quines converses estan obertes. Si el connectes, veuràs també el seu projecte, el seu model, què estan fent i si alguna et necessita. Udyat afegeix la seva barra d'estat a la configuració d'agy i la treu en desconnectar.</value>
+  </data>
+  <data name="AgyConnected" xml:space="preserve">
+    <value>Les converses que ja estaven obertes poden necessitar que reiniciïs agy.</value>
+  </data>
+  <data name="AgyOtherStatusLine" xml:space="preserve">
+    <value>El teu agy ja fa servir una altra barra d'estat i Udyat no la toca. Per això només es veu quines converses estan obertes.</value>
+  </data>
+  <data name="AgyUnsupportedPath" xml:space="preserve">
+    <value>Antigravity no pot llançar Udyat des de la carpeta on és, perquè la ruta té espais o símbols.</value>
+  </data>
+  <data name="AgySettingsFailed" xml:space="preserve">
+    <value>No s'ha pogut llegir o canviar la configuració d'agy. S'ha quedat com estava.</value>
+  </data>
 </root>

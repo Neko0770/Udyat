@@ -20,6 +20,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Es un programa aparte, no una biblioteca: así queda en la misma carpeta que Udyat -->
+    <ProjectReference Include="..\Udyat.AgyStatus\Udyat.AgyStatus.csproj" />
     <ProjectReference Include="..\Udyat.Core\Udyat.Core.csproj" />
     <ProjectReference Include="..\Udyat.Providers\Udyat.Providers.csproj" />
   </ItemGroup>

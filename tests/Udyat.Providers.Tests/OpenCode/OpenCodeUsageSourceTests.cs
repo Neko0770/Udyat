@@ -40,6 +40,10 @@ public class OpenCodeUsageSourceTests
         Assert.Null(pool.Spent);
     }
 
+    [Fact]
+    public async Task If_it_is_not_installed_there_is_no_pool() =>
+        Assert.Null(await new OpenCodeUsageSource(new FixedTime()).ReadAsync(new FakeRunner(new CommandResult(CommandStatus.NotFound))));
+
     private static async Task<LimitPool> ReadAsync(ICommandRunner runner) =>
-        Assert.Single(await new OpenCodeUsageSource(new FixedTime()).ReadAsync(runner));
+        Assert.Single(await new OpenCodeUsageSource(new FixedTime()).ReadAsync(runner) ?? []);
 }

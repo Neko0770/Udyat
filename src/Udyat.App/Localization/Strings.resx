@@ -123,4 +123,28 @@
   <data name="LocalStopped" xml:space="preserve">
     <value>Not running</value>
   </data>
+  <data name="AgyConnect" xml:space="preserve">
+    <value>Connect to Antigravity</value>
+  </data>
+  <data name="AgyOn" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="AgyOff" xml:space="preserve">
+    <value>Not connected</value>
+  </data>
+  <data name="AgyDisconnected" xml:space="preserve">
+    <value>On its own, Antigravity only says which conversations are open. If you connect it, you will also see their project, their model, what they are doing and if one needs you. Udyat adds its status line to the settings of agy, and removes it when you disconnect.</value>
+  </data>
+  <data name="AgyConnected" xml:space="preserve">
+    <value>Conversations that were already open may need agy to be restarted.</value>
+  </data>
+  <data name="AgyOtherStatusLine" xml:space="preserve">
+    <value>Your agy already uses another status line, so Udyat leaves it alone. That is why you only see which conversations are open.</value>
+  </data>
+  <data name="AgyUnsupportedPath" xml:space="preserve">
+    <value>Antigravity cannot start Udyat from its current folder, because the path has spaces or symbols.</value>
+  </data>
+  <data name="AgySettingsFailed" xml:space="preserve">
+    <value>The settings of agy could not be read or changed. They have been left as they were.</value>
+  </data>
 </root>

@@ -6,10 +6,11 @@ using Udyat.Core.Usage;
 namespace Udyat.Providers.Antigravity;
 
 /// <summary>
-/// Lee las conversaciones de Antigravity con «agy conversations list». Solo dice cuáles están abiertas, no si
-/// trabajan ni con qué modelo. Las cerradas no se enseñan: van mezcladas con las de los subagentes.
+/// Lee las conversaciones de Antigravity con «agy conversations list», que solo dice cuáles están abiertas. Si
+/// Udyat está conectado, lo demás (qué hacen, dónde y con qué modelo) lo va contando el propio Antigravity.
+/// Las cerradas no se enseñan: van mezcladas con las de los subagentes.
 /// </summary>
-public sealed partial class AntigravitySessionSource : ISessionSource
+public sealed partial class AntigravitySessionSource(AntigravityStatusFolder statuses, TimeProvider time) : ISessionSource
 {
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(20);
 
@@ -31,16 +32,27 @@ public sealed partial class AntigravitySessionSource : ISessionSource
             return [];
         }
 
+        statuses.RemoveOld(time.GetUtcNow());
         return result.Succeeded
             ? OpenPattern().Matches(result.Output)
-                .Select(match => new AgentSession(
-                    Tool,
-                    host.Distribution,
-                    match.Groups["id"].Value,
-                    SessionState.Open,
-                    match.Groups["title"].Value is "" or "(untitled)" ? null : match.Groups["title"].Value))
+                .Select(match => ToSession(match.Groups["id"].Value, match.Groups["title"].Value, host))
                 .ToList()
             : null;
+    }
+
+    private AgentSession ToSession(string id, string title, CommandHost host)
+    {
+        var last = host.Distribution is null ? statuses.Find(id) : null; // El Antigravity de WSL no se conecta
+
+        return new AgentSession(
+            Tool,
+            host.Distribution,
+            id,
+            last?.Status.State ?? SessionState.Open,
+            title is "" or "(untitled)" ? null : title,
+            last?.Status.Project,
+            last?.Status.Model,
+            last?.At);
     }
 
     // ID                                    SIZE     MODIFIED          STATUS  TITLE

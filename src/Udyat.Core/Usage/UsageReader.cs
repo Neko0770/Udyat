@@ -1,73 +1,83 @@
-using System.Collections.Concurrent;
-using Udyat.Core.Detection;
+using System.Runtime.CompilerServices;
+using Udyat.Core.Commands;
 
 namespace Udyat.Core.Usage;
 
-/// <summary>Todo lo que se sabe en un momento: qué IAs hay y cuánto queda de cada bolsa.</summary>
-public sealed record UsageSnapshot(IReadOnlyList<DetectedTool> Tools, IReadOnlyList<LimitPool> Pools);
-
 /// <summary>
-/// Detecta las IAs y lee su uso. Recuerda la última lectura buena de cada una: si una consulta falla,
+/// Lee el uso de todas las IAs a la vez. Recuerda la última lectura buena de cada una: si una consulta falla,
 /// enseña esa, que conserva su hora y pasa a ser «antigua» ella sola con el tiempo.
 /// </summary>
-public sealed class UsageReader(
-    ToolDetector detector,
-    IReadOnlyList<ToolDefinition> definitions,
-    IReadOnlyList<IUsageSource> sources)
+public sealed class UsageReader(IHostFinder hosts, IReadOnlyList<IUsageSource> sources)
 {
-    // Se leen varias IAs a la vez, y un Dictionary normal no admite que escriban dos al mismo tiempo
-    private readonly ConcurrentDictionary<AiTool, Reading> _lastGood = new();
+    private readonly Dictionary<AiTool, Reading> _readings = [];
 
-    public async Task<UsageSnapshot> ReadAsync(CancellationToken cancellationToken = default)
+    /// <summary>
+    /// Todas las bolsas que se conocen, una vez por cada IA que contesta: así las rápidas se ven enseguida,
+    /// sin esperar a la más lenta.
+    /// </summary>
+    public async IAsyncEnumerable<IReadOnlyList<LimitPool>> ReadAsync(
+        [EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
-        var tools = await detector.DetectAsync(definitions, cancellationToken);
+        // Solo se busca en WSL si alguna IA no está en Windows, y una sola vez para todas
+        var distributions = new Lazy<Task<IReadOnlyList<CommandHost>>>(() => hosts.FindDistributionsAsync(cancellationToken));
 
-        // Todas a la vez: se tarda lo que tarde la más lenta, no la suma
-        var pools = await Task.WhenAll(sources.Select(source => ReadAsync(source, tools, cancellationToken)));
-
-        return new UsageSnapshot(tools, pools.SelectMany(pool => pool).ToList());
+        // Con Task.Run, lanzar los comandos no ocupa el hilo de la interfaz
+        var answers = sources.Select(source => Task.Run(() => AskAsync(source, distributions, cancellationToken))).ToList();
+        await foreach (var answer in Task.WhenEach(answers))
+        {
+            Keep(await answer);
+            yield return sources
+                .SelectMany(source => _readings.GetValueOrDefault(source.Tool)?.Pools ?? [])
+                .ToList();
+        }
     }
 
-    private async Task<IReadOnlyList<LimitPool>> ReadAsync(
+    // El límite es de la cuenta, no del sitio: si la IA está en Windows, en WSL ya no se pregunta
+    private async Task<Reading> AskAsync(
         IUsageSource source,
-        IReadOnlyList<DetectedTool> tools,
+        Lazy<Task<IReadOnlyList<CommandHost>>> distributions,
         CancellationToken cancellationToken)
     {
-        // El límite es de la cuenta, no del sitio: si la IA está en Windows y en WSL, se pregunta solo en uno.
-        // Va primero el que funcione y, entre esos, Windows.
-        var tool = tools
-            .Where(tool => tool.Tool == source.Tool && tool.State != ToolState.NotInstalled)
-            .OrderByDescending(tool => tool.State == ToolState.Ready)
-            .FirstOrDefault();
-
-        if (tool is null)
+        if (await source.ReadAsync(hosts.Windows.Runner, cancellationToken) is { } pools)
         {
-            return RecallMissing(source.Tool);
+            return new Reading(source.Tool, pools);
         }
 
-        // Si no responde ni a «--version», no se le pregunta nada más
-        var pools = tool.State == ToolState.Ready ? await source.ReadAsync(tool.Host.Runner, cancellationToken) : [];
-        if (pools.Any(pool => pool.Windows.Count > 0))
+        foreach (var host in await distributions.Value)
         {
-            _lastGood[source.Tool] = new Reading(pools, tool.Host.Distribution);
-            return pools;
+            if (await source.ReadAsync(host.Runner, cancellationToken) is { } poolsInWsl)
+            {
+                return new Reading(source.Tool, poolsInWsl, host.Distribution);
+            }
         }
 
-        return _lastGood.TryGetValue(source.Tool, out var last) ? last.Pools : pools;
+        return new Reading(source.Tool, null);
     }
 
-    // De Windows ha desaparecido porque se ha desinstalado. De WSL, casi siempre porque la distribución
-    // se ha parado: el límite sigue ahí, así que se enseña lo último que se supo.
-    private IReadOnlyList<LimitPool> RecallMissing(AiTool tool)
+    private void Keep(Reading answer)
     {
-        if (_lastGood.TryGetValue(tool, out var last) && last.Distribution is not null)
+        var last = _readings.GetValueOrDefault(answer.Tool);
+        if (answer.Pools is null)
         {
-            return last.Pools;
+            // De Windows ha desaparecido porque se ha desinstalado. De WSL, casi siempre porque la distribución
+            // se ha parado: el límite sigue ahí, así que se enseña lo último que se supo.
+            if (last?.Distribution is null)
+            {
+                _readings.Remove(answer.Tool);
+            }
         }
-
-        _lastGood.TryRemove(tool, out _);
-        return [];
+        else if (answer.IsGood || last is not { IsGood: true })
+        {
+            _readings[answer.Tool] = answer;
+        }
     }
 
-    private sealed record Reading(IReadOnlyList<LimitPool> Pools, string? Distribution);
+    /// <param name="Tool">La IA.</param>
+    /// <param name="Pools">Sus bolsas, o nulo si no está instalada en ningún sitio.</param>
+    /// <param name="Distribution">Distribución de WSL en la que se ha leído, o nulo si es Windows.</param>
+    private sealed record Reading(AiTool Tool, IReadOnlyList<LimitPool>? Pools, string? Distribution = null)
+    {
+        /// <summary>Si dice cuánto queda.</summary>
+        public bool IsGood => Pools?.Any(pool => pool.Windows.Count > 0) ?? false;
+    }
 }

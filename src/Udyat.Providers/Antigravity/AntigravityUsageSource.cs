@@ -15,11 +15,16 @@ public sealed class AntigravityUsageSource(TimeProvider time) : IUsageSource
 
     public AiTool Tool => KnownTools.Antigravity;
 
-    public async Task<IReadOnlyList<LimitPool>> ReadAsync(
+    public async Task<IReadOnlyList<LimitPool>?> ReadAsync(
         ICommandRunner runner,
         CancellationToken cancellationToken = default)
     {
         var result = await runner.RunAsync("agy", ["usage", "--json"], Timeout, cancellationToken);
+        if (result.Status == CommandStatus.NotFound)
+        {
+            return null;
+        }
+
         var now = time.GetUtcNow();
         var pools = result.Succeeded ? Parse(result.Output, now) : [];
 

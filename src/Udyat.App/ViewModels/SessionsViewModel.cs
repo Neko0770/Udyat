@@ -6,8 +6,11 @@ using Udyat.Core.Sessions;
 namespace Udyat.App.ViewModels;
 
 /// <summary>La lista de sesiones de todas las IAs.</summary>
-public sealed class SessionsViewModel(SessionReader reader, Localizer localizer) : ObservableObject
+public sealed class SessionsViewModel(SessionReader reader, AntigravityLinkViewModel antigravity, Localizer localizer)
+    : ObservableObject
 {
+    public AntigravityLinkViewModel Antigravity => antigravity;
+
     public ObservableCollection<SessionRowViewModel> Rows { get; } = [];
 
     /// <summary>Avisos: ninguna sesión o alguna IA de la que no se han podido leer.</summary>
@@ -15,8 +18,14 @@ public sealed class SessionsViewModel(SessionReader reader, Localizer localizer)
 
     public async Task RefreshAsync()
     {
-        var snapshot = await Task.Run(() => reader.ReadAsync()); // Fuera del hilo de la interfaz, para no congelarla
+        await foreach (var snapshot in reader.ReadAsync())
+        {
+            Show(snapshot);
+        }
+    }
 
+    private void Show(SessionSnapshot snapshot)
+    {
         Rows.Clear();
         foreach (var session in snapshot.Sessions)
         {
@@ -29,7 +38,7 @@ public sealed class SessionsViewModel(SessionReader reader, Localizer localizer)
             Notices.Add(localizer.Format(localizer.SessionsFailedFormat, tool.NameIn(distribution)));
         }
 
-        if (Rows.Count == 0 && Notices.Count == 0)
+        if (snapshot.IsComplete && Rows.Count == 0 && Notices.Count == 0)
         {
             Notices.Add(localizer.NoSessions);
         }

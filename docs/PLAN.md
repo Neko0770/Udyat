@@ -8,7 +8,7 @@ App de escritorio para Windows 10/11 que detecta sola las IAs instaladas y muest
 - Stack: C# con .NET 11 · Avalonia 12 con MVVM · xUnit · GitHub Actions. Más adelante, SQLite (F3) y Kotlin (F5).
 - Primeras IAs: Claude, Antigravity y OpenCode.
 - Restricciones:
-  - Solo lectura. Usa los comandos oficiales y los registros locales; nunca credenciales, tokens ni cookies.
+  - Solo lectura, con una excepción: si el usuario activa el interruptor, Udyat añade su barra de estado a la configuración de agy, y la quita al desconectar. Usa los comandos oficiales y los registros locales; nunca credenciales, tokens ni cookies.
   - No ofrece iniciar sesión en ninguna IA: las condiciones de Anthropic lo prohíben y las de Google son un riesgo para la cuenta.
   - Ningún dato inventado: cada cifra es oficial, estimada o antigua, y si un límite no se conoce, se dice.
   - Los títulos y el contenido de las conversaciones no se guardan.
@@ -55,14 +55,14 @@ También están instalados Copilot CLI y Ollama; quedan para más adelante. WSL:
 | F1-99 | Prueba manual | Angel | hecho | Las cifras coinciden con las de cada IA |
 | F1-EX | Examen de la fase 1 | Angel | hecho | Resultado en el baúl; repaso práctico en Rider hecho antes de la F2 |
 
-### F2 — En vivo y sesiones (estado: falta la prueba manual y el examen)
+### F2 — En vivo y sesiones (estado: falta probar F2-10 y F2-11, y el examen)
 Datos de sesiones de cada IA:
 
 | IA | De dónde salen | Qué da | Qué no da |
 |----|----------------|--------|-----------|
 | Claude Code | `claude agents --json --all`; el modelo, del registro local de la sesión | Estado, si te necesita, título, proyecto y modelo | El modelo de las de WSL |
 | OpenCode 2 | `opencode api session.list --standalone` | Estado, título, proyecto y modelo, de todos los proyectos | Si espera un permiso: sale como «trabajando» |
-| Antigravity | `agy conversations list` (texto) | Cuáles están abiertas y su título | Si trabaja, el proyecto y el modelo |
+| Antigravity | `agy conversations list` (texto) y, si el usuario la conecta, su barra de estado | Cuáles están abiertas y su título. Conectada: también estado, si te necesita, proyecto y modelo | Sin conectar, todo lo demás. Las de WSL no se conectan |
 
 | Paso | Título | Ejecutor | Estado | Criterio de aceptación |
 |------|--------|----------|--------|------------------------|
@@ -75,11 +75,14 @@ Datos de sesiones de cada IA:
 | F2-07 | Aviso de versiones nuevas (npm y GitHub, cada 6 horas) | Claude | hecho | Avisa si hay una versión nueva |
 | F2-08 | IAs instaladas dentro de WSL, solo en las distribuciones en marcha y sin las de Docker | Claude | hecho | Con Ubuntu abierta, aparecen las suyas |
 | F2-09 | Agentes locales añadidos a mano: nombre y proceso o puerto | Claude | hecho | Se guardan y se ve si están en marcha |
-| F2-99 | Prueba manual | Angel | pendiente | Todo lo anterior funciona en el PC |
+| F2-99 | Prueba manual | Angel | hecho | Todo lo anterior funciona en el PC |
+| F2-10 | Interruptor para conectar la barra de estado de Antigravity, con su explicación | Claude | hecho | Se ven estado, proyecto y modelo; al desconectar, la configuración de agy queda como estaba |
+| F2-11 | Más rápido: se pregunta a todas las IAs a la vez y cada una se enseña en cuanto contesta | Claude | hecho | Las rápidas no esperan a la más lenta |
+| F2-12 | Prueba manual de F2-10 y F2-11 | Angel | pendiente | Funcionan en el PC |
 | F2-EX | Examen de la fase 2 (incluye el de mitad de fase) | Angel | pendiente | Resultado en el baúl |
 
 ### Fases siguientes (los pasos se detallan al empezarlas)
-- **F3 — Ritmo y estadísticas:** historial, predicción de cuándo se acaba, «¿Con cuál sigo?» y avisos.
+- **F3 — Ritmo y estadísticas:** historial (y enseñar la última lectura nada más abrir), predicción de cuándo se acaba, «¿Con cuál sigo?» y avisos.
 - **F4 — Interfaz:** diseño de Angel, widget de la barra de tareas, panel rápido, elegir idioma y elegir entre ver lo gastado o lo que queda.
 - **F5 — Móvil:** app en Kotlin, emparejado por QR y widget en la red de casa. Examen a mitad y final.
 - **F6 — Publicación:** instalador, APK y 0.1.0. Acceso fuera de casa con datos cifrados, si da tiempo.
@@ -87,6 +90,11 @@ Datos de sesiones de cada IA:
 Con la F2 terminada, la app ya se puede usar a diario.
 
 ## Registro
+- 2026-12-25: F2-99 superada. Angel ve poca información de Antigravity y algo de lentitud.
+  - F2-10: la barra de estado es la única vía oficial para saber qué hace una conversación. La recibe un programa aparte (`Udyat.AgyStatus`), que solo guarda estado, modelo y nombre del proyecto. Si ya hay otra barra, no se toca. Descartado: leer las bases de datos internas de agy (sin documentar).
+  - F2-10: agy lanza el programa con `cmd /c` y falla si la ruta lleva comillas, así que no puede tener espacios. **Para la F6:** el instalador tiene que resolverlo para usuarios con espacios en el nombre.
+  - F2-11: las consultas a `claude` salen en su propia lista de sesiones. Se lanzan desde una carpeta propia (`udyat-queries`) para reconocerlas y descartarlas.
+  - F2-11: para que se vea algo nada más abrir, en la F3 se enseñará la última lectura guardada en el historial.
 - 2026-12-23: Angel pide la F2 entera de una vez, así que los dos exámenes se juntan en uno. Decisiones:
   - Los adaptadores reciben **dónde** preguntar (Windows o una distribución de WSL) en cada lectura. El límite es de la cuenta: si una IA está en los dos sitios, se lee solo en Windows.
   - En WSL solo se mira en las distribuciones en marcha: preguntar en una parada la arrancaría.

@@ -13,6 +13,7 @@ App de escritorio para Windows 10/11 (C# + Avalonia) que muestra cuánto uso que
 - `src/Udyat.Core/` — modelos, interfaces y lógica pura (`net11.0`). No lanza procesos, no lee el disco y no referencia a otros proyectos.
 - `src/Udyat.Providers/` — un adaptador por IA: ejecuta sus comandos oficiales o lee sus registros y lo traduce a los modelos de Core (`net11.0`). Solo referencia a Core.
 - Los adaptadores reciben con qué preguntar (`ICommandRunner` o `CommandHost`): el mismo código sirve para Windows y para WSL.
+- `src/Udyat.AgyStatus/` — programa mínimo que lanza Antigravity para contar en qué está cada conversación. Tiene que arrancar rápido: solo llama a Providers.
 - `src/Udyat.App/` — interfaz Avalonia: vistas (`.axaml`) y ViewModels. La lógica no va aquí: va en Core.
 - `tests/Udyat.Core.Tests/` — tests de Core con datos inventados y un `ICommandRunner` falso.
 - `tests/Udyat.Providers.Tests/` — tests de los adaptadores y de lanzar procesos.
@@ -21,6 +22,7 @@ App de escritorio para Windows 10/11 (C# + Avalonia) que muestra cuánto uso que
 
 ## Estilo
 - Las vistas las diseña Angel: no cambies el diseño de una vista si la tarea no lo pide.
+- Un botón que no se puede usar no se enseña desactivado: se oculta hasta que se pueda, o se usa un interruptor.
 - Desde la F1, los textos visibles van en los recursos de idioma (es, en, ca), nunca en el código ni en el XAML.
 
 ## Reglas
@@ -29,6 +31,7 @@ App de escritorio para Windows 10/11 (C# + Avalonia) que muestra cuánto uso que
 3. Código y nombres en inglés; comentarios en español.
 4. Los avisos son errores: arréglalos, no los ocultes. Nada de `#pragma warning disable`, `!` para callar un nulo sin motivo, tests desactivados (`Skip`) ni código muerto.
 5. **Nunca abras archivos de credenciales** de las IAs (`auth.json`, `.credentials.json`, `oauth_creds.json`…), ni uses sus tokens o cookies, ni pidas iniciar sesión en ellas.
+   No cambies la configuración de una IA salvo la conexión con Antigravity, y solo si el usuario la activa.
 6. **Nunca inventes un dato.** Cada cifra lleva su origen (oficial, estimada o antigua). Si un límite no se conoce, se dice.
 7. Los títulos y el contenido de las conversaciones no se guardan ni se escriben en logs. El título de una sesión solo se enseña, y de los registros de Claude solo se saca el nombre del modelo.
 8. Las respuestas de los comandos pueden cambiar de formato: si falta un campo, el adaptador lo trata como desconocido y la app sigue funcionando.

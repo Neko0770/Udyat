@@ -44,11 +44,11 @@ public class ToolDetectorTests
     public async Task Windows_goes_first_and_wsl_only_has_what_is_installed()
     {
         var second = new ToolDefinition(new AiTool("second", "Second"), "second");
-        var windows = new CommandHost(null, new FakeRunner(new CommandResult(CommandStatus.NotFound)));
+        var windows = new FakeRunner(new CommandResult(CommandStatus.NotFound));
         var empty = new CommandHost("Empty", new FakeRunner(new CommandResult(CommandStatus.NotFound)));
         var ubuntu = new CommandHost("Ubuntu", new FakeRunner(new CommandResult(CommandStatus.Finished)));
 
-        var tools = await new ToolDetector(new FakeHosts(windows, empty, ubuntu)).DetectAsync([Example, second]);
+        var tools = await new ToolDetector(new FakeHosts(windows, empty, ubuntu), [Example, second]).DetectAsync();
 
         Assert.Equal(
             [("example", null), ("second", null), ("example", "Ubuntu"), ("second", "Ubuntu")],
@@ -56,5 +56,5 @@ public class ToolDetectorTests
     }
 
     private static async Task<DetectedTool> DetectAsync(CommandResult result) =>
-        Assert.Single(await new ToolDetector(new FakeHosts(new CommandHost(null, new FakeRunner(result)))).DetectAsync([Example]));
+        Assert.Single(await new ToolDetector(new FakeHosts(new FakeRunner(result)), [Example]).DetectAsync());
 }

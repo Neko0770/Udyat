@@ -93,6 +93,22 @@ public sealed class Localizer
 
     public string LocalStopped => Get();
 
+    public string AgyConnect => Get();
+
+    public string AgyOn => Get();
+
+    public string AgyOff => Get();
+
+    public string AgyDisconnected => Get();
+
+    public string AgyConnected => Get();
+
+    public string AgyOtherStatusLine => Get();
+
+    public string AgyUnsupportedPath => Get();
+
+    public string AgySettingsFailed => Get();
+
     /// <summary>Rellena un texto con huecos usando el formato de fechas y números del idioma.</summary>
     public string Format(string text, params object[] values) => string.Format(_culture, text, values);
 

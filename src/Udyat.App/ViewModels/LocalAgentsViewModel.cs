@@ -15,10 +15,12 @@ public sealed partial class LocalAgentsViewModel(LocalAgentMonitor monitor, Loca
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(AddCommand))]
+    [NotifyPropertyChangedFor(nameof(CanAdd))]
     public partial string NewName { get; set; } = "";
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(AddCommand))]
+    [NotifyPropertyChangedFor(nameof(CanAdd))]
     public partial string NewTarget { get; set; } = "";
 
     public void Refresh()
@@ -30,7 +32,8 @@ public sealed partial class LocalAgentsViewModel(LocalAgentMonitor monitor, Loca
         }
     }
 
-    private bool CanAdd => !string.IsNullOrWhiteSpace(NewName) && !string.IsNullOrWhiteSpace(NewTarget);
+    /// <summary>Hasta que no están los dos campos, el botón de añadir no se ve.</summary>
+    public bool CanAdd => !string.IsNullOrWhiteSpace(NewName) && !string.IsNullOrWhiteSpace(NewTarget);
 
     [RelayCommand(CanExecute = nameof(CanAdd))]
     private void Add()

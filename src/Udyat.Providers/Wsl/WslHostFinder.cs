@@ -11,16 +11,14 @@ public sealed class WslHostFinder(ICommandRunner windows) : IHostFinder
     // el usuario la esté usando
     private static readonly string[] Arguments = ["--list", "--running", "--quiet"];
 
-    public async Task<IReadOnlyList<CommandHost>> FindAsync(CancellationToken cancellationToken = default)
-    {
-        var result = await windows.RunAsync("wsl", Arguments, Timeout, cancellationToken);
-        var distributions = result.Succeeded ? Parse(result.Output) : []; // Sin WSL o sin ninguna en marcha, falla
+    public CommandHost Windows { get; } = new(null, windows);
 
-        return
-        [
-            new CommandHost(null, windows),
-            .. distributions.Select(name => new CommandHost(name, new WslCommandRunner(windows, name))),
-        ];
+    public async Task<IReadOnlyList<CommandHost>> FindDistributionsAsync(CancellationToken cancellationToken = default)
+    {
+        var result = await Windows.Runner.RunAsync("wsl", Arguments, Timeout, cancellationToken);
+        var names = result.Succeeded ? Parse(result.Output) : []; // Sin WSL o sin ninguna en marcha, falla
+
+        return names.Select(name => new CommandHost(name, new WslCommandRunner(Windows.Runner, name))).ToList();
     }
 
     // wsl.exe escribe en UTF-16: leído como UTF-8, cada letra trae detrás un carácter nulo.

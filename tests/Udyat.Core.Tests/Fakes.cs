@@ -15,10 +15,12 @@ internal sealed class FakeRunner(CommandResult result) : ICommandRunner
 }
 
 /// <summary>Los sitios que se le digan, sin mirar si hay WSL.</summary>
-internal sealed class FakeHosts(params CommandHost[] hosts) : IHostFinder
+internal sealed class FakeHosts(ICommandRunner windows, params CommandHost[] distributions) : IHostFinder
 {
-    public List<CommandHost> Hosts { get; } = [.. hosts];
+    public CommandHost Windows { get; } = new(null, windows);
 
-    public Task<IReadOnlyList<CommandHost>> FindAsync(CancellationToken cancellationToken = default) =>
-        Task.FromResult<IReadOnlyList<CommandHost>>(Hosts.ToList());
+    public List<CommandHost> Distributions { get; } = [.. distributions];
+
+    public Task<IReadOnlyList<CommandHost>> FindDistributionsAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlyList<CommandHost>>(Distributions.ToList());
 }

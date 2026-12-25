@@ -24,11 +24,16 @@ public sealed partial class ClaudeUsageSource(TimeProvider time) : IUsageSource
 
     public AiTool Tool => KnownTools.Claude;
 
-    public async Task<IReadOnlyList<LimitPool>> ReadAsync(
+    public async Task<IReadOnlyList<LimitPool>?> ReadAsync(
         ICommandRunner runner,
         CancellationToken cancellationToken = default)
     {
         var result = await runner.RunAsync("claude", Arguments, Timeout, cancellationToken);
+        if (result.Status == CommandStatus.NotFound)
+        {
+            return null;
+        }
+
         var now = time.GetUtcNow();
         var pools = result.Succeeded ? Parse(ReadText(result.Output), now) : [];
 

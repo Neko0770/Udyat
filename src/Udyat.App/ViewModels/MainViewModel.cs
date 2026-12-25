@@ -5,12 +5,14 @@ using Udyat.App.Localization;
 using Udyat.Core.Detection;
 using Udyat.Core.Updates;
 using Udyat.Core.Usage;
+using Udyat.Providers;
 
 namespace Udyat.App.ViewModels;
 
 /// <summary>La ventana principal: los límites, los avisos y cada cuánto se vuelve a leer todo.</summary>
 public sealed partial class MainViewModel(
     UsageReader usage,
+    ToolDetector detector,
     UpdateReader updates,
     SessionsViewModel sessions,
     LocalAgentsViewModel localAgents,
@@ -59,14 +61,14 @@ public sealed partial class MainViewModel(
         }
     }
 
-    // Mientras lee, el botón se desactiva solo y RefreshCommand.IsRunning enseña «Preguntando…».
-    // Primero los límites y después las sesiones: a la vez, la consulta a Claude podría salir como una sesión más.
+    // Mientras lee, RefreshCommand.IsRunning enseña «Preguntando…» en lugar del botón
     [RelayCommand]
     private async Task RefreshAsync()
     {
-        var tools = await RefreshLimitsAsync();
-        await RefreshSessionsAsync();
-        await RefreshUpdatesAsync(tools); // Lo último, porque depende de internet
+        await Task.WhenAll(RefreshLimitsAsync(), RefreshSessionsAsync());
+
+        // Al final, para no quitarles sitio: lanza un comando más por cada IA y pregunta en internet
+        await RefreshToolsAsync();
     }
 
     private Task RefreshSessionsAsync()
@@ -75,33 +77,38 @@ public sealed partial class MainViewModel(
         return sessions.RefreshAsync();
     }
 
-    private async Task<IReadOnlyList<DetectedTool>> RefreshLimitsAsync()
+    private async Task RefreshLimitsAsync()
     {
-        var snapshot = await Task.Run(() => usage.ReadAsync()); // Fuera del hilo de la interfaz, para no congelarla
-        var now = time.GetUtcNow();
-
-        Pools.Clear();
-        foreach (var pool in snapshot.Pools)
+        await foreach (var pools in usage.ReadAsync())
         {
-            Pools.Add(new PoolCardViewModel(pool, now, MaxAge, localizer));
+            var now = time.GetUtcNow();
+
+            Pools.Clear();
+            foreach (var pool in pools)
+            {
+                Pools.Add(new PoolCardViewModel(pool, now, MaxAge, localizer));
+            }
         }
+    }
+
+    private async Task RefreshToolsAsync()
+    {
+        var tools = await Task.Run(() => detector.DetectAsync()); // Fuera del hilo de la interfaz, para no congelarla
+
+        sessions.Antigravity.Refresh(isInstalled: tools.Any(tool =>
+            tool.Tool == KnownTools.Antigravity && tool.Host.Distribution is null && tool.State != ToolState.NotInstalled));
 
         Notices.Clear();
-        if (snapshot.Tools.All(tool => tool.State == ToolState.NotInstalled))
+        if (tools.All(tool => tool.State == ToolState.NotInstalled))
         {
             Notices.Add(localizer.NoTools);
         }
 
-        foreach (var tool in snapshot.Tools.Where(tool => tool.State == ToolState.NotResponding))
+        foreach (var tool in tools.Where(tool => tool.State == ToolState.NotResponding))
         {
             Notices.Add(localizer.Format(localizer.NotRespondingFormat, tool.Tool.NameIn(tool.Host.Distribution)));
         }
 
-        return snapshot.Tools;
-    }
-
-    private async Task RefreshUpdatesAsync(IReadOnlyList<DetectedTool> tools)
-    {
         foreach (var (tool, latest) in await Task.Run(() => updates.ReadAsync(tools)))
         {
             Notices.Add(localizer.Format(

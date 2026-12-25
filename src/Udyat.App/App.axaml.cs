@@ -45,7 +45,7 @@ public partial class App : Application
     {
         var time = TimeProvider.System;
         var localizer = new Localizer(CultureInfo.CurrentUICulture);
-        var hosts = new WslHostFinder(new ProcessCommandRunner());
+        var hosts = new WslHostFinder(new ProcessCommandRunner(Directory.CreateDirectory(UdyatFolders.Queries).FullName));
 
         var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("Udyat"); // GitHub no contesta si no se le dice quién pregunta
@@ -54,14 +54,18 @@ public partial class App : Application
         ISessionSource[] sessions =
         [
             new ClaudeSessionSource(ClaudeTranscripts.Local),
-            new AntigravitySessionSource(),
+            new AntigravitySessionSource(AntigravityStatusFolder.ForCurrentUser, time),
             new OpenCodeSessionSource(time),
         ];
 
         return new MainViewModel(
-            new UsageReader(new ToolDetector(hosts), KnownTools.All, usage),
+            new UsageReader(hosts, usage),
+            new ToolDetector(hosts, KnownTools.All),
             new UpdateReader(OnlineVersionSource.ForKnownTools(http), time),
-            new SessionsViewModel(new SessionReader(hosts, sessions, time), localizer),
+            new SessionsViewModel(
+                new SessionReader(hosts, sessions, time),
+                new AntigravityLinkViewModel(AntigravityConnection.ForCurrentUser(), localizer),
+                localizer),
             new LocalAgentsViewModel(new LocalAgentMonitor(JsonLocalAgentStore.ForCurrentUser(), new LocalMachine()), localizer),
             time,
             localizer);

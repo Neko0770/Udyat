@@ -26,7 +26,10 @@ public sealed class ClaudeSessionSource(ClaudeTranscripts transcripts) : ISessio
         try
         {
             return result.Succeeded
-                ? JsonSerializer.Deserialize<List<Entry>>(result.Output, Json)?.Select(entry => ToSession(entry, host)).ToList()
+                ? JsonSerializer.Deserialize<List<Entry>>(result.Output, Json)?
+                    .Where(entry => AgentSession.ProjectFrom(entry.Cwd) != UdyatFolders.QueriesName) // Es Udyat leyendo los límites
+                    .Select(entry => ToSession(entry, host))
+                    .ToList()
                 : null;
         }
         catch (JsonException)

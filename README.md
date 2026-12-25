@@ -18,7 +18,7 @@ Udyat is a free desktop app for Windows 10/11 that shows how much usage you have
 - **Honest data:** every number says if it is official, estimated or old. If a limit is unknown, Udyat says so.
 - **Phone widget** (Android), paired with a QR code.
 
-Udyat only reads: it uses the tools' own commands and local records, and never opens their credential files. It goes online only to look up the latest version of each tool, and sends nothing about you.
+Udyat only reads, with one exception you control: a switch that adds its status line to Antigravity's settings, so you can see what each conversation is doing. It uses the tools' own commands and local records, and never opens their credential files. It goes online only to look up the latest version of each tool, and sends nothing about you.
 
 ## Build
 

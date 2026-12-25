@@ -6,7 +6,8 @@ using Udyat.Core.Commands;
 namespace Udyat.Providers.Commands;
 
 /// <summary>Ejecuta comandos de verdad, sin abrir ventanas y con un tiempo máximo.</summary>
-public sealed class ProcessCommandRunner : ICommandRunner
+/// <param name="folder">Carpeta desde la que se ejecutan. Tiene que existir.</param>
+public sealed class ProcessCommandRunner(string folder) : ICommandRunner
 {
     public async Task<CommandResult> RunAsync(
         string command,
@@ -21,6 +22,7 @@ public sealed class ProcessCommandRunner : ICommandRunner
 
         var info = new ProcessStartInfo(file, arguments)
         {
+            WorkingDirectory = folder,
             CreateNoWindow = true,
             UseShellExecute = false,
             RedirectStandardInput = true,

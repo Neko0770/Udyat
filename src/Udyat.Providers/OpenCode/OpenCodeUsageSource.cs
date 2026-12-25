@@ -20,13 +20,15 @@ public sealed class OpenCodeUsageSource(TimeProvider time) : IUsageSource
 
     public AiTool Tool => KnownTools.OpenCode;
 
-    public async Task<IReadOnlyList<LimitPool>> ReadAsync(
+    public async Task<IReadOnlyList<LimitPool>?> ReadAsync(
         ICommandRunner runner,
         CancellationToken cancellationToken = default)
     {
         var result = await runner.RunAsync("opencode", Arguments, Timeout, cancellationToken);
 
-        return [LimitPool.Unknown(Tool, time.GetUtcNow(), result.Succeeded ? Parse(result.Output) : null)];
+        return result.Status == CommandStatus.NotFound
+            ? null
+            : [LimitPool.Unknown(Tool, time.GetUtcNow(), result.Succeeded ? Parse(result.Output) : null)];
     }
 
     private static SpentUsage? Parse(string output)

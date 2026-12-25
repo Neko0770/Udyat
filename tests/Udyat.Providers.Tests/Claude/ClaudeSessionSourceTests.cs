@@ -66,6 +66,10 @@ public sealed class ClaudeSessionSourceTests : IDisposable
         Assert.Null(await ReadAsync("error: unknown option"));
     }
 
+    [Fact]
+    public async Task The_queries_of_udyat_are_not_sessions() =>
+        Assert.Empty(await ReadAsync($$"""[{"sessionId":"{{Id}}","cwd":"/mnt/c/Example/udyat-queries"}]""") ?? [null!]);
+
     private Task<IReadOnlyList<AgentSession>?> ReadAsync(string output) =>
         new ClaudeSessionSource(new ClaudeTranscripts(_projects.FullName))
             .ReadAsync(new CommandHost(null, FakeRunner.Printing(output)));
