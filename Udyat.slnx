@@ -3,10 +3,12 @@
     <Project Path="src/Udyat.AgyStatus/Udyat.AgyStatus.csproj" />
     <Project Path="src/Udyat.App/Udyat.App.csproj" />
     <Project Path="src/Udyat.Core/Udyat.Core.csproj" />
+    <Project Path="src/Udyat.Data/Udyat.Data.csproj" />
     <Project Path="src/Udyat.Providers/Udyat.Providers.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Udyat.Core.Tests/Udyat.Core.Tests.csproj" />
+    <Project Path="tests/Udyat.Data.Tests/Udyat.Data.Tests.csproj" />
     <Project Path="tests/Udyat.Providers.Tests/Udyat.Providers.Tests.csproj" />
   </Folder>
 </Solution>

@@ -113,6 +113,16 @@ public class UsageReaderTests
         Assert.Same(good, Assert.Single(await ReadAsync()));
     }
 
+    [Fact]
+    public async Task What_was_saved_another_day_is_shown_until_the_tool_answers()
+    {
+        var saved = Limit(used: 40);
+        _reader.Remember([saved]);
+        _source.Answers[_windows] = LimitPool.Unknown(Tool, Now);
+
+        Assert.Same(saved, Assert.Single(await ReadAsync()));
+    }
+
     private ValueTask<IReadOnlyList<LimitPool>> ReadAsync() => _reader.ReadAsync().LastAsync();
 
     private static LimitPool Limit(double used) =>

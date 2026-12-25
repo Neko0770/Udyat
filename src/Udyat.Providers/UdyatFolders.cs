@@ -15,6 +15,9 @@ public static class UdyatFolders
     /// </summary>
     public static string Queries { get; } = Path.Combine(Local, QueriesName);
 
+    /// <summary>El historial de los límites y los ajustes.</summary>
+    public static string Database { get; } = Path.Combine(Local, "udyat.db");
+
     /// <summary>Lo último que ha contado Antigravity de cada conversación. Solo existe si está conectado.</summary>
     public static string AntigravityStatus { get; } = Path.Combine(Local, "antigravity");
 }

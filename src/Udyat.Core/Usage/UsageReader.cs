@@ -11,6 +11,19 @@ public sealed class UsageReader(IHostFinder hosts, IReadOnlyList<IUsageSource> s
 {
     private readonly Dictionary<AiTool, Reading> _readings = [];
 
+    /// <summary>Parte de lecturas guardadas otro día, para tener algo que enseñar hasta que contesten las IAs.</summary>
+    public void Remember(IReadOnlyList<LimitPool> pools)
+    {
+        foreach (var source in sources)
+        {
+            var known = pools.Where(pool => pool.Tools.Contains(source.Tool)).ToList();
+            if (known.Count > 0)
+            {
+                _readings.TryAdd(source.Tool, new Reading(source.Tool, known));
+            }
+        }
+    }
+
     /// <summary>
     /// Todas las bolsas que se conocen, una vez por cada IA que contesta: así las rápidas se ven enseguida,
     /// sin esperar a la más lenta.
