@@ -147,4 +147,79 @@
   <data name="AgySettingsFailed" xml:space="preserve">
     <value>No se ha podido leer o cambiar la configuración de agy. Se ha quedado como estaba.</value>
   </data>
+  <data name="AdviceTitle" xml:space="preserve">
+    <value>¿Con cuál sigo?</value>
+  </data>
+  <data name="AdviceUseFormat" xml:space="preserve">
+    <value>Con {0}: le queda el {1:0} %.</value>
+  </data>
+  <data name="AdviceSpareFormat" xml:space="preserve">
+    <value>Con {0}: le queda el {1:0} %, y lo que no gastes se pierde el {2:ddd d}, {2:t}.</value>
+  </data>
+  <data name="AdviceTryFormat" xml:space="preserve">
+    <value>Prueba con {0}. No dice cuánto le queda, pero a las demás no les queda casi nada.</value>
+  </data>
+  <data name="AdviceWaitFormat" xml:space="preserve">
+    <value>Toca esperar: la primera que vuelve es {0}, el {1:ddd d}, {1:t}.</value>
+  </data>
+  <data name="PaceRunsOutFormat" xml:space="preserve">
+    <value>A este ritmo se acaba el {0:ddd d}, {0:t}, antes del reinicio.</value>
+  </data>
+  <data name="PaceLeftFormat" xml:space="preserve">
+    <value>A este ritmo te sobrará el {0:0} %.</value>
+  </data>
+  <data name="ResetDoneFormat" xml:space="preserve">
+    <value>Se reinició el {0:ddd d}, {0:t}</value>
+  </data>
+  <data name="TabStatistics" xml:space="preserve">
+    <value>Estadísticas</value>
+  </data>
+  <data name="StatsHelp" xml:space="preserve">
+    <value>Cuánto gastas al día de cada límite. Lo que gastes con Udyat cerrado se cuenta en la siguiente lectura.</value>
+  </data>
+  <data name="StatsEmpty" xml:space="preserve">
+    <value>Todavía no hay lecturas guardadas.</value>
+  </data>
+  <data name="StatsToday" xml:space="preserve">
+    <value>Hoy</value>
+  </data>
+  <data name="StatsNoData" xml:space="preserve">
+    <value>sin datos</value>
+  </data>
+  <data name="StatsSpentFormat" xml:space="preserve">
+    <value>{0:0.#} %</value>
+  </data>
+  <data name="StatsLeftoverFormat" xml:space="preserve">
+    <value>En cada reinicio se pierde sin usar el {0:0} % de media (reinicios vistos: {1}).</value>
+  </data>
+  <data name="StatsLeftoverUnknown" xml:space="preserve">
+    <value>Cuando Udyat vea un reinicio, te dirá cuánto se perdió sin usar.</value>
+  </data>
+  <data name="Alerts" xml:space="preserve">
+    <value>Avisos de Windows</value>
+  </data>
+  <data name="AlertsHelp" xml:space="preserve">
+    <value>Cuando una sesión te necesita, a un límite le queda el 20 % o vuelve a estar disponible. Solo con Udyat abierto.</value>
+  </data>
+  <data name="AlertsOn" xml:space="preserve">
+    <value>Activados</value>
+  </data>
+  <data name="AlertsOff" xml:space="preserve">
+    <value>Desactivados</value>
+  </data>
+  <data name="AlertNeedsYouTitleFormat" xml:space="preserve">
+    <value>{0} te necesita</value>
+  </data>
+  <data name="AlertNeedsYouFormat" xml:space="preserve">
+    <value>Está esperando que contestes en {0}.</value>
+  </data>
+  <data name="AlertNeedsYou" xml:space="preserve">
+    <value>Una sesión está esperando que contestes.</value>
+  </data>
+  <data name="AlertLowTitleFormat" xml:space="preserve">
+    <value>A {0} le queda poco</value>
+  </data>
+  <data name="AlertBackTitleFormat" xml:space="preserve">
+    <value>{0} vuelve a estar disponible</value>
+  </data>
 </root>

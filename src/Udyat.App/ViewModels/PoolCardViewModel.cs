@@ -9,8 +9,7 @@ public sealed class PoolCardViewModel(LimitPool pool, DateTimeOffset now, TimeSp
     /// <summary>Las IAs que gastan de esta bolsa.</summary>
     public string Title { get; } = string.Join(" · ", pool.Tools.Select(tool => tool.Name));
 
-    /// <summary>El nombre de la bolsa, solo si dice algo más que el de la IA.</summary>
-    public string? Subtitle { get; } = pool.Tools.Any(tool => tool.Name == pool.Name) ? null : pool.Name;
+    public string? Subtitle { get; } = pool.OwnName;
 
     public bool HasSubtitle => Subtitle is not null;
 
@@ -26,7 +25,7 @@ public sealed class PoolCardViewModel(LimitPool pool, DateTimeOffset now, TimeSp
     };
 
     public IReadOnlyList<WindowRowViewModel> Windows { get; } =
-        pool.Windows.OrderBy(window => window.Length).Select(window => new WindowRowViewModel(window, loc)).ToList();
+        pool.Windows.OrderBy(window => window.Length).Select(window => new WindowRowViewModel(window, pool.ReadAt, now, loc)).ToList();
 
     public bool IsLimitUnknown { get; } = pool.Windows.Count == 0;
 

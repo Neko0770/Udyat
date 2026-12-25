@@ -109,6 +109,59 @@ public sealed class Localizer
 
     public string AgySettingsFailed => Get();
 
+    public string AdviceTitle => Get();
+
+    public string AdviceUseFormat => Get();
+
+    public string AdviceSpareFormat => Get();
+
+    public string AdviceTryFormat => Get();
+
+    public string AdviceWaitFormat => Get();
+
+    public string PaceRunsOutFormat => Get();
+
+    public string PaceLeftFormat => Get();
+
+    public string ResetDoneFormat => Get();
+
+    public string TabStatistics => Get();
+
+    public string StatsHelp => Get();
+
+    public string StatsEmpty => Get();
+
+    public string StatsToday => Get();
+
+    public string StatsNoData => Get();
+
+    public string StatsSpentFormat => Get();
+
+    public string StatsLeftoverFormat => Get();
+
+    public string StatsLeftoverUnknown => Get();
+
+    public string Alerts => Get();
+
+    public string AlertsHelp => Get();
+
+    public string AlertsOn => Get();
+
+    public string AlertsOff => Get();
+
+    public string AlertNeedsYouTitleFormat => Get();
+
+    public string AlertNeedsYouFormat => Get();
+
+    public string AlertNeedsYou => Get();
+
+    public string AlertLowTitleFormat => Get();
+
+    public string AlertBackTitleFormat => Get();
+
+    /// <summary>Cómo se llama una ventana según lo que dura.</summary>
+    public string WindowName(TimeSpan length) => length == TimeSpan.FromDays(7) ? WindowWeek : WindowFiveHours;
+
     /// <summary>Rellena un texto con huecos usando el formato de fechas y números del idioma.</summary>
     public string Format(string text, params object[] values) => string.Format(_culture, text, values);
 

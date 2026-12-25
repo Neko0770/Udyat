@@ -3,13 +3,16 @@ using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Udyat.App.Localization;
+using Udyat.App.Services;
 using Udyat.App.ViewModels;
 using Udyat.App.Views;
+using Udyat.Core.Alerts;
 using Udyat.Core.Detection;
 using Udyat.Core.Local;
 using Udyat.Core.Sessions;
 using Udyat.Core.Updates;
 using Udyat.Core.Usage;
+using Udyat.Data;
 using Udyat.Providers;
 using Udyat.Providers.Antigravity;
 using Udyat.Providers.Claude;
@@ -58,15 +61,23 @@ public partial class App : Application
             new OpenCodeSessionSource(time),
         ];
 
+        var database = new UdyatDatabase(UdyatFolders.Database);
+        var history = new SqliteUsageHistory(database, time);
+        var alerts = new AlertsViewModel(new AlertWatcher(), new WindowsNotifier(), new SqliteSettings(database), localizer);
+
         return new MainViewModel(
             new UsageReader(hosts, usage),
             new ToolDetector(hosts, KnownTools.All),
             new UpdateReader(OnlineVersionSource.ForKnownTools(http), time),
+            history,
             new SessionsViewModel(
                 new SessionReader(hosts, sessions, time),
                 new AntigravityLinkViewModel(AntigravityConnection.ForCurrentUser(), localizer),
+                alerts,
                 localizer),
+            new StatisticsViewModel(history, time, localizer),
             new LocalAgentsViewModel(new LocalAgentMonitor(JsonLocalAgentStore.ForCurrentUser(), new LocalMachine()), localizer),
+            alerts,
             time,
             localizer);
     }

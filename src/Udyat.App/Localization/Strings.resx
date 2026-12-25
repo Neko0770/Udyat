@@ -147,4 +147,79 @@
   <data name="AgySettingsFailed" xml:space="preserve">
     <value>The settings of agy could not be read or changed. They have been left as they were.</value>
   </data>
+  <data name="AdviceTitle" xml:space="preserve">
+    <value>Which one next?</value>
+  </data>
+  <data name="AdviceUseFormat" xml:space="preserve">
+    <value>{0}: {1:0} % left.</value>
+  </data>
+  <data name="AdviceSpareFormat" xml:space="preserve">
+    <value>{0}: {1:0} % left, and what you do not use is lost on {2:ddd d}, {2:t}.</value>
+  </data>
+  <data name="AdviceTryFormat" xml:space="preserve">
+    <value>Try {0}. It does not say how much is left, but the others are almost out.</value>
+  </data>
+  <data name="AdviceWaitFormat" xml:space="preserve">
+    <value>Time to wait: the first one back is {0}, on {1:ddd d}, {1:t}.</value>
+  </data>
+  <data name="PaceRunsOutFormat" xml:space="preserve">
+    <value>At this pace it runs out on {0:ddd d}, {0:t}, before the reset.</value>
+  </data>
+  <data name="PaceLeftFormat" xml:space="preserve">
+    <value>At this pace you will have {0:0} % to spare.</value>
+  </data>
+  <data name="ResetDoneFormat" xml:space="preserve">
+    <value>It was reset on {0:ddd d}, {0:t}</value>
+  </data>
+  <data name="TabStatistics" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="StatsHelp" xml:space="preserve">
+    <value>How much of each limit you use per day. What you use while Udyat is closed counts in the next reading.</value>
+  </data>
+  <data name="StatsEmpty" xml:space="preserve">
+    <value>There are no saved readings yet.</value>
+  </data>
+  <data name="StatsToday" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="StatsNoData" xml:space="preserve">
+    <value>no data</value>
+  </data>
+  <data name="StatsSpentFormat" xml:space="preserve">
+    <value>{0:0.#} %</value>
+  </data>
+  <data name="StatsLeftoverFormat" xml:space="preserve">
+    <value>On average, {0:0} % is lost unused at each reset (resets seen: {1}).</value>
+  </data>
+  <data name="StatsLeftoverUnknown" xml:space="preserve">
+    <value>When Udyat sees a reset, it will tell you how much was lost unused.</value>
+  </data>
+  <data name="Alerts" xml:space="preserve">
+    <value>Windows notifications</value>
+  </data>
+  <data name="AlertsHelp" xml:space="preserve">
+    <value>When a session needs you, a limit gets to 20 % or it is back. Only while Udyat is open.</value>
+  </data>
+  <data name="AlertsOn" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="AlertsOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="AlertNeedsYouTitleFormat" xml:space="preserve">
+    <value>{0} needs you</value>
+  </data>
+  <data name="AlertNeedsYouFormat" xml:space="preserve">
+    <value>It is waiting for you in {0}.</value>
+  </data>
+  <data name="AlertNeedsYou" xml:space="preserve">
+    <value>A session is waiting for you.</value>
+  </data>
+  <data name="AlertLowTitleFormat" xml:space="preserve">
+    <value>{0} is running low</value>
+  </data>
+  <data name="AlertBackTitleFormat" xml:space="preserve">
+    <value>{0} is back</value>
+  </data>
 </root>

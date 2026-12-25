@@ -81,9 +81,25 @@ Datos de sesiones de cada IA:
 | F2-12 | Prueba manual de F2-10 y F2-11 | Angel | hecho | Funcionan en el PC |
 | F2-EX | Examen de la fase 2 (incluye el de mitad de fase): 6/8, repaso práctico en Rider antes de la F3 | Angel | hecho | Resultado en el baúl |
 
+### F3 — Ritmo y estadísticas (estado: falta la prueba manual y el examen)
+
+| Paso | Título | Ejecutor | Estado | Criterio de aceptación |
+|------|--------|----------|--------|------------------------|
+| F3-01 | Historial de los límites en SQLite (`Udyat.Data`), medio año como mucho. Al abrir se enseña la última lectura | Claude | hecho | Al abrir hay datos antes de que contesten las IAs |
+| F3-02 | Ritmo de cada ventana: cuándo se acaba o cuánto sobra, con la media desde que empezó | Claude | hecho | Tests pasan |
+| F3-03 | Estadísticas: gastado cada día de la última semana y lo que se pierde sin usar en cada reinicio | Claude | hecho | Tests pasan |
+| F3-04 | «¿Con cuál sigo?»: la bolsa a la que más le sobra para el tiempo que le falta | Claude | hecho | Tests pasan |
+| F3-05 | Avisos de Windows con interruptor: sesión que te necesita, límite al 20 % y límite que vuelve | Claude | hecho | Salen en el centro de notificaciones |
+| F3-06 | Lo anterior en la ventana provisional | Claude | hecho | Se ve en los tres idiomas |
+| F3-99 | Prueba manual | Angel | pendiente | Todo lo anterior funciona en el PC |
+| F3-EX | Examen de la fase 3 | Angel | pendiente | Resultado en el baúl |
+
 ### Fases siguientes (los pasos se detallan al empezarlas)
-- **F3 — Ritmo y estadísticas:** historial (y enseñar la última lectura nada más abrir), predicción de cuándo se acaba, «¿Con cuál sigo?» y avisos.
 - **F4 — Interfaz:** diseño de Angel, widget de la barra de tareas, panel rápido, elegir idioma y elegir entre ver lo gastado o lo que queda.
+  - **Árbol de agentes por proyecto** (idea de Angel): las sesiones agrupadas por proyecto, y dentro de cada una sus subagentes, con lo que hace cada uno: orquestar, leer, escribir, ejecutar, esperar a otro o esperar un permiso. Primero los datos y después la vista.
+  - De dónde saldría (por comprobar con datos reales): Claude guarda un registro por subagente dentro de la carpeta de su sesión; OpenCode dice de qué sesión cuelga cada una (`parentID`); Antigravity manda sus subagentes a la barra de estado.
+  - Lo que hace se deduce de la última herramienta usada (leer, editar, ejecutar…). «Depurando» o «corrigiendo» no lo dice ninguna IA: si se enseña, tiene que salir como estimado.
+  - Si una IA lanza a otra (Claude a OpenCode, por ejemplo), nadie dice quién manda: como mínimo salen juntas en el mismo proyecto.
 - **F5 — Móvil:** app en Kotlin, emparejado por QR y widget en la red de casa. Examen a mitad y final.
 - **F6 — Pulir la interfaz:** que PC y móvil se vean bonitos y como una sola app: animaciones, iconos, tema claro y oscuro, estados vacíos y accesibilidad. La F4 deja las pantallas hechas y funcionando; aquí se rematan.
 - **F7 — Optimizar:** medir antes y después el arranque, la memoria, el gasto en reposo y la batería del móvil, y mejorar lo que más pese.
@@ -92,6 +108,11 @@ Datos de sesiones de cada IA:
 Con la F2 terminada, la app ya se puede usar a diario.
 
 ## Registro
+- 2026-12-25: F3 entera a petición de Angel. El examen de la F2 fue 6/8; el repaso en Rider queda pendiente. Decisiones:
+  - El ritmo es la media desde que empezó la ventana. No sale hasta que ha pasado un 5 %: antes, un solo mensaje daría un disparate.
+  - Se recomienda la bolsa a la que más le sobra para el tiempo que le falta, no la que más tiene: lo que no se gasta antes del reinicio se pierde.
+  - Lo que sobró en un reinicio solo cuenta si hay una lectura en el último 10 % de la ventana.
+  - En el historial solo hay porcentajes y horas, nada de sesiones. Los avisos dicen la IA y el proyecto, no el título de la sesión, porque Windows los guarda.
 - 2026-12-25: F2-12 superada: Antigravity ya enseña su información. Angel añade dos fases antes de publicar, F6 (pulir la interfaz) y F7 (optimizar); la publicación pasa a ser la F8.
 - 2026-12-25: F2-99 superada. Angel ve poca información de Antigravity y algo de lentitud.
   - F2-10: la barra de estado es la única vía oficial para saber qué hace una conversación. La recibe un programa aparte (`Udyat.AgyStatus`), que solo guarda estado, modelo y nombre del proyecto. Si ya hay otra barra, no se toca. Descartado: leer las bases de datos internas de agy (sin documentar).

@@ -15,6 +15,12 @@
                        Opacity="0.7" VerticalAlignment="Center" />
         </DockPanel>
 
+        <StackPanel DockPanel.Dock="Bottom" DataContext="{Binding Alerts}" Margin="0,16,0,0">
+            <ToggleSwitch Content="{Binding Loc.Alerts}" IsChecked="{Binding IsEnabled}"
+                          OnContent="{Binding Loc.AlertsOn}" OffContent="{Binding Loc.AlertsOff}" />
+            <TextBlock Text="{Binding Loc.AlertsHelp}" FontSize="12" Opacity="0.7" TextWrapping="Wrap" />
+        </StackPanel>
+
         <TabControl>
             <TabItem Header="{Binding Loc.TabLimits}">
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled">
@@ -26,6 +32,11 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
+
+                        <StackPanel Spacing="4" IsVisible="{Binding AdviceText, Converter={x:Static ObjectConverters.IsNotNull}}">
+                            <TextBlock Text="{Binding Loc.AdviceTitle}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding AdviceText}" TextWrapping="Wrap" />
+                        </StackPanel>
 
                         <ItemsControl ItemsSource="{Binding Pools}">
                             <ItemsControl.ItemTemplate>
@@ -53,6 +64,7 @@
                                                             </DockPanel>
                                                             <ProgressBar Minimum="0" Maximum="100" Value="{Binding RemainingPercent}" />
                                                             <TextBlock Text="{Binding ResetText}" FontSize="12" Opacity="0.7" />
+                                                            <TextBlock Text="{Binding PaceText}" IsVisible="{Binding HasPace}" FontSize="12" Opacity="0.7" TextWrapping="Wrap" />
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </ItemsControl.ItemTemplate>
@@ -101,6 +113,44 @@
                                           OnContent="{Binding Loc.AgyOn}" OffContent="{Binding Loc.AgyOff}" />
                             <TextBlock Text="{Binding Explanation}" FontSize="12" Opacity="0.7" TextWrapping="Wrap" />
                         </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{Binding Loc.TabStatistics}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel DataContext="{Binding Statistics}" Spacing="12">
+                        <TextBlock Text="{Binding Loc.StatsHelp}" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding Loc.StatsEmpty}" IsVisible="{Binding IsEmpty}" TextWrapping="Wrap" />
+
+                        <ItemsControl ItemsSource="{Binding Cards}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:StatisticsCardViewModel">
+                                    <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,12">
+                                        <StackPanel Spacing="8">
+                                            <DockPanel>
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding Window}" Opacity="0.7" />
+                                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                            </DockPanel>
+
+                                            <ItemsControl ItemsSource="{Binding Days}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:DayRowViewModel">
+                                                        <Grid ColumnDefinitions="64,*,72" Margin="0,2">
+                                                            <TextBlock Text="{Binding Label}" />
+                                                            <ProgressBar Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding Percent}" MinWidth="0" />
+                                                            <TextBlock Grid.Column="2" Text="{Binding Text}" HorizontalAlignment="Right" />
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+
+                                            <TextBlock Text="{Binding LeftoverText}" FontSize="12" Opacity="0.7" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>

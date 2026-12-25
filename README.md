@@ -15,6 +15,8 @@ Udyat is a free desktop app for Windows 10/11 that shows how much usage you have
 - **Sessions:** working, waiting for you, idle or failed, with the project and model when the tool says so.
 - **Local agents:** add your own by process or port and see if they are running.
 - **Updates:** tells you when one of your tools has a new version.
+- **History:** what you use each day and what is lost unused at each reset. It stays on your PC.
+- **Notifications** when a session needs you, a limit is running low or it is back.
 - **Honest data:** every number says if it is official, estimated or old. If a limit is unknown, Udyat says so.
 - **Phone widget** (Android), paired with a QR code.
 

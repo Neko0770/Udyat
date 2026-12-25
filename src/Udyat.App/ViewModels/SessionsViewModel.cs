@@ -6,8 +6,11 @@ using Udyat.Core.Sessions;
 namespace Udyat.App.ViewModels;
 
 /// <summary>La lista de sesiones de todas las IAs.</summary>
-public sealed class SessionsViewModel(SessionReader reader, AntigravityLinkViewModel antigravity, Localizer localizer)
-    : ObservableObject
+public sealed class SessionsViewModel(
+    SessionReader reader,
+    AntigravityLinkViewModel antigravity,
+    AlertsViewModel alerts,
+    Localizer localizer) : ObservableObject
 {
     public AntigravityLinkViewModel Antigravity => antigravity;
 
@@ -21,6 +24,7 @@ public sealed class SessionsViewModel(SessionReader reader, AntigravityLinkViewM
         await foreach (var snapshot in reader.ReadAsync())
         {
             Show(snapshot);
+            alerts.See(snapshot);
         }
     }
 
