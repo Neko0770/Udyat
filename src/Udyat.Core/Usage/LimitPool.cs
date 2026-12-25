@@ -20,6 +20,12 @@ public sealed record LimitPool(
     bool IsEstimated = false,
     SpentUsage? Spent = null)
 {
+    /// <summary>El nombre de la bolsa, solo si dice algo más que el de la IA.</summary>
+    public string? OwnName => Tools.Any(tool => tool.Name == Name) ? null : Name;
+
+    /// <summary>El nombre completo: «Claude» o «Antigravity · Gemini Models».</summary>
+    public string FullName => string.Join(" · ", Tools.Select(tool => tool.Name).Append(OwnName).OfType<string>());
+
     /// <summary>La bolsa de una IA de la que no se ha podido saber cuánto queda.</summary>
     public static LimitPool Unknown(AiTool tool, DateTimeOffset readAt, SpentUsage? spent = null) =>
         new(tool.Id, tool.Name, [tool], [], readAt, Spent: spent);
