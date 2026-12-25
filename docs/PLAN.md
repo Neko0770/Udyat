@@ -55,7 +55,7 @@ También están instalados Copilot CLI y Ollama; quedan para más adelante. WSL:
 | F1-99 | Prueba manual | Angel | hecho | Las cifras coinciden con las de cada IA |
 | F1-EX | Examen de la fase 1 | Angel | hecho | Resultado en el baúl; repaso práctico en Rider hecho antes de la F2 |
 
-### F2 — En vivo y sesiones (estado: falta el examen)
+### F2 — En vivo y sesiones (estado: hecha)
 Datos de sesiones de cada IA:
 
 | IA | De dónde salen | Qué da | Qué no da |
@@ -79,7 +79,7 @@ Datos de sesiones de cada IA:
 | F2-10 | Interruptor para conectar la barra de estado de Antigravity, con su explicación | Claude | hecho | Se ven estado, proyecto y modelo; al desconectar, la configuración de agy queda como estaba |
 | F2-11 | Más rápido: se pregunta a todas las IAs a la vez y cada una se enseña en cuanto contesta | Claude | hecho | Las rápidas no esperan a la más lenta |
 | F2-12 | Prueba manual de F2-10 y F2-11 | Angel | hecho | Funcionan en el PC |
-| F2-EX | Examen de la fase 2 (incluye el de mitad de fase) | Angel | pendiente | Resultado en el baúl |
+| F2-EX | Examen de la fase 2 (incluye el de mitad de fase): 6/8, repaso práctico en Rider antes de la F3 | Angel | hecho | Resultado en el baúl |
 
 ### Fases siguientes (los pasos se detallan al empezarlas)
 - **F3 — Ritmo y estadísticas:** historial (y enseñar la última lectura nada más abrir), predicción de cuándo se acaba, «¿Con cuál sigo?» y avisos.
