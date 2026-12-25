@@ -145,6 +145,7 @@
                                                 </ItemsControl.ItemTemplate>
                                             </ItemsControl>
 
+                                            <TextBlock Text="{Binding SinceText}" FontSize="12" Opacity="0.7" TextWrapping="Wrap" />
                                             <TextBlock Text="{Binding LeftoverText}" FontSize="12" Opacity="0.7" TextWrapping="Wrap" />
                                         </StackPanel>
                                     </Border>

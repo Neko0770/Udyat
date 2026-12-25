@@ -45,6 +45,19 @@ public class UsageStatisticsTests
     }
 
     [Fact]
+    public void A_small_correction_is_not_a_reset()
+    {
+        Assert.Equal(0, Spent(1.04, 0.69));
+        Assert.Equal(2, Spent(10, 9.5, 12)); // Baja 0,5 y sube 2,5: en total, 2
+
+        static double? Spent(params double[] used) =>
+            From([.. used.Select((percent, hour) => Sample(Monday.AddHours(hour), percent))]).Days[^1].Percent;
+    }
+
+    [Fact]
+    public void Knows_since_when_it_counts() => Assert.Equal(Monday, From(Sample(Monday, used: 10)).Since);
+
+    [Fact]
     public void The_day_changes_at_midnight_on_this_pc()
     {
         var zone = TimeZoneInfo.CreateCustomTimeZone("example", TimeSpan.FromHours(2), null, null);

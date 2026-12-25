@@ -16,6 +16,7 @@ public class AlertWatcherTests
     {
         Assert.Empty(SeeLimit(used: 70));
         Assert.IsType<LimitIsLow>(Assert.Single(SeeLimit(used: 80)));
+        Assert.Empty(SeeLimit(used: 79)); // Una corrección de la IA, no un reinicio
         Assert.Empty(SeeLimit(used: 90));
         Assert.IsType<LimitIsBack>(Assert.Single(SeeLimit(used: 1)));
         Assert.Empty(SeeLimit(used: 2));

@@ -9,10 +9,18 @@ public sealed record DaySpent(DateOnly Day, double? Percent);
 /// <param name="Days">Un elemento por día, del más viejo a hoy.</param>
 /// <param name="AverageLeftover">Porcentaje que se perdió sin usar en cada reinicio, de media. Nulo si no se ha visto ninguno.</param>
 /// <param name="Resets">De cuántos reinicios sale esa media.</param>
-public sealed record UsageStatistics(IReadOnlyList<DaySpent> Days, double? AverageLeftover, int Resets)
+/// <param name="Since">Primera lectura: lo gastado antes no se sabe. Nulo si no hay ninguna.</param>
+public sealed record UsageStatistics(
+    IReadOnlyList<DaySpent> Days,
+    double? AverageLeftover,
+    int Resets,
+    DateTimeOffset? Since)
 {
     // Para saber lo que sobró hace falta una lectura del último tramo: antes aún se podía gastar mucho más
     private const double LastStretch = 0.1;
+
+    // Una bajada menor que esto no es un reinicio: las IAs corrigen un poco sus cuentas de una lectura a otra
+    private const double MinDrop = 5;
 
     /// <param name="samples">Lecturas de una sola ventana, de la más vieja a la más nueva.</param>
     /// <param name="today">El día de hoy.</param>
@@ -27,9 +35,12 @@ public sealed record UsageStatistics(IReadOnlyList<DaySpent> Days, double? Avera
         {
             var hasReset = previous.ResetsAt is { } reset && current.ReadAt >= reset;
 
-            // Lo gastado con Udyat cerrado se apunta en la siguiente lectura. Si el porcentaje ha bajado sin
-            // llegar al reinicio, lo ha reiniciado el usuario (Claude, por ejemplo, regala alguno)
-            var since = hasReset || current.UsedPercent < previous.UsedPercent ? 0 : previous.UsedPercent;
+            // Si ha bajado de golpe sin llegar al reinicio, lo ha reiniciado el usuario (Claude regala alguno)
+            var wasResetByHand = previous.UsedPercent - current.UsedPercent >= MinDrop
+                && current.UsedPercent < previous.UsedPercent / 2;
+
+            // Lo gastado con Udyat cerrado se apunta en la siguiente lectura. Las correcciones a la baja restan
+            var since = hasReset || wasResetByHand ? 0 : previous.UsedPercent;
             var day = DayOf(current, zone);
             spent[day] = spent.GetValueOrDefault(day) + current.UsedPercent - since;
 
@@ -48,10 +59,11 @@ public sealed record UsageStatistics(IReadOnlyList<DaySpent> Days, double? Avera
         return new UsageStatistics(
             Enumerable.Range(1 - days, days)
                 .Select(today.AddDays)
-                .Select(day => new DaySpent(day, spent.TryGetValue(day, out var percent) ? percent : null))
+                .Select(day => new DaySpent(day, spent.TryGetValue(day, out var percent) ? Math.Max(0, percent) : null))
                 .ToList(),
             leftovers.Count > 0 ? leftovers.Average() : null,
-            leftovers.Count);
+            leftovers.Count,
+            samples.Count > 0 ? samples[0].ReadAt : null);
     }
 
     private static DateOnly DayOf(UsageSample sample, TimeZoneInfo zone) =>

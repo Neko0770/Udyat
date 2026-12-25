@@ -91,6 +91,7 @@ Datos de sesiones de cada IA:
 | F3-04 | «¿Con cuál sigo?»: la bolsa a la que más le sobra para el tiempo que le falta | Claude | hecho | Tests pasan |
 | F3-05 | Avisos de Windows con interruptor: sesión que te necesita, límite al 20 % y límite que vuelve | Claude | hecho | Salen en el centro de notificaciones |
 | F3-06 | Lo anterior en la ventana provisional | Claude | hecho | Se ve en los tres idiomas |
+| F3-07 | Las correcciones pequeñas de una IA no cuentan como reinicio, ni en las estadísticas ni en los avisos | Claude | hecho | Tests pasan |
 | F3-99 | Prueba manual | Angel | pendiente | Todo lo anterior funciona en el PC |
 | F3-EX | Examen de la fase 3 | Angel | pendiente | Resultado en el baúl |
 
@@ -108,6 +109,7 @@ Datos de sesiones de cada IA:
 Con la F2 terminada, la app ya se puede usar a diario.
 
 ## Registro
+- 2026-12-25: F3-07, visto en la prueba de Angel: el porcentaje de Antigravity puede bajar unas décimas sin reiniciarse, y Udyat lo contaba como gasto nuevo. Claude solo da porcentajes enteros: se explica en la pestaña.
 - 2026-12-25: F3 entera a petición de Angel. El examen de la F2 fue 6/8; el repaso en Rider queda pendiente. Decisiones:
   - El ritmo es la media desde que empezó la ventana. No sale hasta que ha pasado un 5 %: antes, un solo mensaje daría un disparate.
   - Se recomienda la bolsa a la que más le sobra para el tiempo que le falta, no la que más tiene: lo que no se gasta antes del reinicio se pierde.

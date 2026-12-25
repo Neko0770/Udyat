@@ -137,6 +137,8 @@ public sealed class Localizer
 
     public string StatsSpentFormat => Get();
 
+    public string StatsSinceFormat => Get();
+
     public string StatsLeftoverFormat => Get();
 
     public string StatsLeftoverUnknown => Get();

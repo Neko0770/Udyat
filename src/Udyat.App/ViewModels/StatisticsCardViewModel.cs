@@ -15,6 +15,11 @@ public sealed class StatisticsCardViewModel(LimitPool pool, TimeSpan length, Usa
     public IReadOnlyList<DayRowViewModel> Days { get; } =
         statistics.Days.Reverse().Select((day, index) => new DayRowViewModel(day, isToday: index == 0, loc)).ToList();
 
+    /// <summary>Desde cuándo hay lecturas.</summary>
+    public string? SinceText { get; } = statistics.Since is { } since
+        ? loc.Format(loc.StatsSinceFormat, since.LocalDateTime)
+        : null;
+
     public string LeftoverText { get; } = statistics.AverageLeftover is { } leftover
         ? loc.Format(loc.StatsLeftoverFormat, leftover, statistics.Resets)
         : loc.StatsLeftoverUnknown;

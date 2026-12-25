@@ -175,7 +175,7 @@
     <value>Statistics</value>
   </data>
   <data name="StatsHelp" xml:space="preserve">
-    <value>How much of each limit you use per day. What you use while Udyat is closed counts in the next reading.</value>
+    <value>How much of each limit you use per day. What you use while Udyat is closed counts in the next reading. Claude only gives whole percentages, so a small use may not show until it adds up to 1 %.</value>
   </data>
   <data name="StatsEmpty" xml:space="preserve">
     <value>There are no saved readings yet.</value>
@@ -221,5 +221,8 @@
   </data>
   <data name="AlertBackTitleFormat" xml:space="preserve">
     <value>{0} is back</value>
+  </data>
+  <data name="StatsSinceFormat" xml:space="preserve">
+    <value>Counting since {0:ddd d}, {0:t}.</value>
   </data>
 </root>

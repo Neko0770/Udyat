@@ -175,7 +175,7 @@
     <value>Estadístiques</value>
   </data>
   <data name="StatsHelp" xml:space="preserve">
-    <value>Quant gastes al dia de cada límit. El que gastis amb Udyat tancat es compta en la lectura següent.</value>
+    <value>Quant gastes al dia de cada límit. El que gastis amb Udyat tancat es compta en la lectura següent. Claude només dona percentatges enters: un ús petit no es nota fins que suma un 1 %.</value>
   </data>
   <data name="StatsEmpty" xml:space="preserve">
     <value>Encara no hi ha lectures desades.</value>
@@ -221,5 +221,8 @@
   </data>
   <data name="AlertBackTitleFormat" xml:space="preserve">
     <value>{0} torna a estar disponible</value>
+  </data>
+  <data name="StatsSinceFormat" xml:space="preserve">
+    <value>Comptant des del {0:ddd d}, {0:t}.</value>
   </data>
 </root>
