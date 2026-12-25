@@ -55,7 +55,7 @@ También están instalados Copilot CLI y Ollama; quedan para más adelante. WSL:
 | F1-99 | Prueba manual | Angel | hecho | Las cifras coinciden con las de cada IA |
 | F1-EX | Examen de la fase 1 | Angel | hecho | Resultado en el baúl; repaso práctico en Rider hecho antes de la F2 |
 
-### F2 — En vivo y sesiones (estado: falta probar F2-10 y F2-11, y el examen)
+### F2 — En vivo y sesiones (estado: falta el examen)
 Datos de sesiones de cada IA:
 
 | IA | De dónde salen | Qué da | Qué no da |
@@ -78,21 +78,24 @@ Datos de sesiones de cada IA:
 | F2-99 | Prueba manual | Angel | hecho | Todo lo anterior funciona en el PC |
 | F2-10 | Interruptor para conectar la barra de estado de Antigravity, con su explicación | Claude | hecho | Se ven estado, proyecto y modelo; al desconectar, la configuración de agy queda como estaba |
 | F2-11 | Más rápido: se pregunta a todas las IAs a la vez y cada una se enseña en cuanto contesta | Claude | hecho | Las rápidas no esperan a la más lenta |
-| F2-12 | Prueba manual de F2-10 y F2-11 | Angel | pendiente | Funcionan en el PC |
+| F2-12 | Prueba manual de F2-10 y F2-11 | Angel | hecho | Funcionan en el PC |
 | F2-EX | Examen de la fase 2 (incluye el de mitad de fase) | Angel | pendiente | Resultado en el baúl |
 
 ### Fases siguientes (los pasos se detallan al empezarlas)
 - **F3 — Ritmo y estadísticas:** historial (y enseñar la última lectura nada más abrir), predicción de cuándo se acaba, «¿Con cuál sigo?» y avisos.
 - **F4 — Interfaz:** diseño de Angel, widget de la barra de tareas, panel rápido, elegir idioma y elegir entre ver lo gastado o lo que queda.
 - **F5 — Móvil:** app en Kotlin, emparejado por QR y widget en la red de casa. Examen a mitad y final.
-- **F6 — Publicación:** instalador, APK y 0.1.0. Acceso fuera de casa con datos cifrados, si da tiempo.
+- **F6 — Pulir la interfaz:** que PC y móvil se vean bonitos y como una sola app: animaciones, iconos, tema claro y oscuro, estados vacíos y accesibilidad. La F4 deja las pantallas hechas y funcionando; aquí se rematan.
+- **F7 — Optimizar:** medir antes y después el arranque, la memoria, el gasto en reposo y la batería del móvil, y mejorar lo que más pese.
+- **F8 — Publicación:** instalador, APK y 0.1.0. Acceso fuera de casa con datos cifrados, si da tiempo.
 
 Con la F2 terminada, la app ya se puede usar a diario.
 
 ## Registro
+- 2026-12-25: F2-12 superada: Antigravity ya enseña su información. Angel añade dos fases antes de publicar, F6 (pulir la interfaz) y F7 (optimizar); la publicación pasa a ser la F8.
 - 2026-12-25: F2-99 superada. Angel ve poca información de Antigravity y algo de lentitud.
   - F2-10: la barra de estado es la única vía oficial para saber qué hace una conversación. La recibe un programa aparte (`Udyat.AgyStatus`), que solo guarda estado, modelo y nombre del proyecto. Si ya hay otra barra, no se toca. Descartado: leer las bases de datos internas de agy (sin documentar).
-  - F2-10: agy lanza el programa con `cmd /c` y falla si la ruta lleva comillas, así que no puede tener espacios. **Para la F6:** el instalador tiene que resolverlo para usuarios con espacios en el nombre.
+  - F2-10: agy lanza el programa con `cmd /c` y falla si la ruta lleva comillas, así que no puede tener espacios. **Para la F8:** el instalador tiene que resolverlo para usuarios con espacios en el nombre.
   - F2-11: las consultas a `claude` salen en su propia lista de sesiones. Se lanzan desde una carpeta propia (`udyat-queries`) para reconocerlas y descartarlas.
   - F2-11: para que se vea algo nada más abrir, en la F3 se enseñará la última lectura guardada en el historial.
 - 2026-12-23: Angel pide la F2 entera de una vez, así que los dos exámenes se juntan en uno. Decisiones:
